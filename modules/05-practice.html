@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L5 实战应用 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="01-foundations.html">入门认知</a>
+      <a href="02-framework.html">理论框架</a>
+      <a href="03-regulation.html">监管体系</a>
+      <a href="04-calculations.html">计算案例</a>
+      <a href="05-practice.html" class="active">实战应用</a>
+      <a href="06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">L5 · PRACTICE</div>
+  <h1>实战应用 · <span>把方法用起来</span></h1>
+  <p>负债端降成本 · 资产端增收益 · 三仓法 · 动态ALM · 压力测试框架 · 双向奔赴协同</p>
+</div>
+
+<div class="container">
+  <div class="toc">
+    <h4>📑 本页目录</h4>
+    <a href="#s1">5.1 负债端：三层成本管控</a>
+    <a href="#s2">5.2 资产端：三仓法</a>
+    <a href="#s3">5.3 动态ALM：从静态到随机</a>
+    <a href="#s4">5.4 压力测试框架</a>
+    <a href="#s5">5.5 双向奔赴：协同机制</a>
+    <a href="#s6">5.6 行动清单</a>
+  </div>
+
+  <!-- 5.1 负债端 -->
+  <div class="block" id="s1">
+    <h3>5.1 负债端：三层成本管控</h3>
+    <p class="lead">低利率环境下"资产端赚不到更多，就让负债端花得更少"——负债成本是可控的。</p>
+    <div class="grid g3">
+      <div class="card"><div class="icon i-coral">🔒</div><h3>保证成本（刚性）</h3><p>预定利率对应成本，一旦销售即锁定。管控方式：预定利率梯队、与市场利率动态挂钩机制、新单期限结构调节。</p></div>
+      <div class="card"><div class="icon i-amber">🎈</div><h3>非保证成本（弹性）</h3><p>分红、万能结算利率，可平滑调节。管控方式：红利平滑机制"丰年留粮、欠年放粮"、分红实现率管理。</p></div>
+      <div class="card"><div class="icon i-green">✂️</div><h3>费用成本（降本增效）</h3><p>销售费用、管理费用。管控方式："报行合一"压降渠道费用、核保核赔优化、数字化降本。</p></div>
+    </div>
+    <div class="tip"><strong>预定利率梯队策略：</strong>将产品按预定利率分层（如2.5%/2.0%/1.5%），高保证产品限量销售、低保证产品加大占比，逐步压低整体负债成本。</div>
+  </div>
+
+  <!-- 5.2 资产端三仓法 -->
+  <div class="block" id="s2">
+    <h3>5.2 资产端：三仓法</h3>
+    <p class="lead">将投资资产按时间维度分为三个"仓位"，分别管理不同期限的匹配需求——"底线+弹性"的资产配置框架。</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>仓位</th><th>期限</th><th>匹配目标</th><th>典型资产</th></tr></thead>
+        <tbody>
+          <tr><td>短仓</td><td>&lt;1年</td><td>流动性匹配（LCR）</td><td>现金、货币基金、短久期债券</td></tr>
+          <tr><td>中仓</td><td>1-5年</td><td>成本收益匹配（覆盖率）</td><td>中久期利率债、优质信用债</td></tr>
+          <tr><td>长仓</td><td>&gt;5年</td><td>期限匹配（久期缺口）</td><td>超长期国债、长久期金融债、非标、不动产</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ok"><strong>三仓联动逻辑：</strong>短仓保流动性（应对退保/赔付）→ 中仓稳收益（覆盖负债成本）→ 长仓锁久期（缩小久期缺口）。三仓比例随利率环境动态调整。</div>
+    <div class="warn"><strong>注意：</strong>长仓不是"越配越多越好"——久期匹配与流动性安全要平衡。英国2022年养老金LDI危机警示：过度依赖杠杆化久期匹配，利率急剧变化时会遭遇流动性危机。</div>
+  </div>
+
+  <!-- 5.3 动态ALM -->
+  <div class="block" id="s3">
+    <h3>5.3 动态ALM：从静态到随机</h3>
+    <p class="lead">静态久期只是"单点快照"，动态ALM引入多情景滚动模拟，让管理更贴近现实。</p>
+    <div class="steps">
+      <div class="step"><div class="sn">阶段一</div><div class="st">静态久期</div><div class="sd">单点快照：某一时点的久期缺口</div></div>
+      <div class="step"><div class="sn">阶段二</div><div class="st">动态久期</div><div class="sd">滚动3年情景：考虑新业务、再投资、退保</div></div>
+      <div class="step"><div class="sn">阶段三</div><div class="st">随机久期</div><div class="sd">蒙特卡洛模拟：利率路径分布，测算概率分布</div></div>
+    </div>
+    <div class="two-col">
+      <div class="col-info"><h4>动态ALM的核心价值</h4><ul><li>捕捉"未来5年缺口如何演变"而非只看今天</li><li>评估新业务/再投资对未来缺口的影响</li><li>支持业务规划与资产配置的前瞻性决策</li></ul></div>
+      <div class="col-warn"><h4>实施难点</h4><ul><li>模型假设（退保率/费用率/投资收益率）难校准</li><li>计算量大，对信息系统要求高</li><li>结果对假设敏感，"垃圾进垃圾出"</li></ul></div>
+    </div>
+  </div>
+
+  <!-- 5.4 压力测试框架 -->
+  <div class="block" id="s4">
+    <h3>5.4 压力测试框架</h3>
+    <p class="lead">压力测试是ALM的"预警器"——提前演练最坏情况，而不是等风险来了再应对。</p>
+    <h4>三层压力情景框架</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>情景层级</th><th>覆盖风险</th><th>测试类型</th></tr></thead>
+        <tbody>
+          <tr><td>轻度</td><td>单一风险因素冲击</td><td>敏感性测试</td></tr>
+          <tr><td>中度</td><td>多风险因素叠加</td><td>情景测试</td></tr>
+          <tr><td>重度</td><td>系统性+特定冲击组合</td><td>情景测试 + 反向压力测试</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>典型压力情景要素</h4>
+    <div class="two-col">
+      <div class="col-info"><h4>资产端风险</h4><ul><li>利率曲线平移/倾斜/扭转</li><li>权益市场下跌</li><li>信用利差走阔、违约率上升</li></ul></div>
+      <div class="col-warn"><h4>负债端风险</h4><ul><li>退保率大幅上升</li><li>新单保费骤降</li><li>赔付率恶化</li></ul></div>
+    </div>
+    <div class="tip"><strong>最佳实践：</strong>压力测试结果应反馈到风险偏好设定、业务规划和资产配置——不能"测完就束之高阁"。</div>
+  </div>
+
+  <!-- 5.5 双向奔赴 -->
+  <div class="block" id="s5">
+    <h3>5.5 双向奔赴：资产与负债协同</h3>
+    <p class="lead">从"资负两张皮"到"互为共需、互为约束"——资产端和负债端不再各管一段。</p>
+    <div class="two-col">
+      <div class="col-info"><h4>协同机制一：产品开发前置ALM评估</h4><ul><li>新产品开发前测算负债久期与成本</li><li>"这款产品会让久期缺口扩大还是缩小？"</li><li>重大产品须经专业评估意见</li></ul></div>
+      <div class="col-info"><h4>协同机制二：信息共享</h4><ul><li>投资端须了解负债成本、久期、现金流结构</li><li>产品端须了解资产端收益能力边界</li><li>委托投资时双向信息传递</li></ul></div>
+    </div>
+    <div class="two-col">
+      <div class="col-info"><h4>协同机制三：长周期考核</h4><ul><li>成本收益指标3-5年滚动评价</li><li>防止"今年冲规模、明年不管"的短视</li><li>让决策者为三五年后的风险负责</li></ul></div>
+      <div class="col-info"><h4>协同机制四：业务规划联动</h4><ul><li>业务规划须考虑资产端可承载能力</li><li>资产配置须考虑负债端期限特征</li><li>利率趋势判断指导新单期限结构</li></ul></div>
+    </div>
+    <div class="tip"><strong>一句话：</strong>"双向奔赴"不是口号——它需要组织保障（专业部门统筹）、信息基础（数据共享）、激励导向（长周期考核）三根柱子撑起来。</div>
+  </div>
+
+  <!-- 5.6 行动清单 -->
+  <div class="block" id="s6">
+    <h3>5.6 行动清单</h3>
+    <div class="grid g2">
+      <div class="col-info"><h4>管理层</h4><ul><li>立即对标正式版监管指标（人身险：利率风险对冲率50%-150%等），识别接近红线的指标</li><li>将ALM质量纳入长周期考核</li><li>关注低利率下的利差变化趋势</li></ul></div>
+      <div class="col-info"><h4>精算/ALM人员</h4><ul><li>建立监测指标仪表盘（人身险8项）月度跟踪</li><li>测算新产品负债久期与成本</li><li>每年开展回溯分析，校准假设</li></ul></div>
+      <div class="col-info"><h4>投资端</h4><ul><li>优先配置超长期利率债缩小久期缺口</li><li>按三仓法构建资产组合</li><li>权益与不动产类资产做好收益与波动平衡</li></ul></div>
+      <div class="col-info"><h4>产品端</h4><ul><li>落实预定利率与市场利率动态挂钩</li><li>严格执行"报行合一"控制费用</li><li>优化新单期限结构，增配长久期业务</li></ul></div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:30px;">
+    <a href="04-calculations.html" style="display:inline-block;padding:11px 30px;background:#eef3f6;color:#1e7e8c;border:1px solid #1e7e8c;border-radius:9px;font-size:14px;font-weight:600;">← 返回计算案例</a>
+    <a href="06-resources.html" style="display:inline-block;padding:11px 30px;background:#1e7e8c;color:#fff;border-radius:9px;font-size:14px;font-weight:600;">下一步：术语资源 →</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
