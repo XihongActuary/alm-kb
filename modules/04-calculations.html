@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L4 计算案例 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="01-foundations.html">入门认知</a>
+      <a href="02-framework.html">理论框架</a>
+      <a href="03-regulation.html">监管体系</a>
+      <a href="04-calculations.html" class="active">计算案例</a>
+      <a href="05-practice.html">实战应用</a>
+      <a href="06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">L4 · CALCULATIONS ⭐</div>
+  <h1>计算案例 · <span>亲手算一遍</span></h1>
+  <p>8个教学案例 · 虚构数据 · "看公式→代入算→练一练"三步式教学，附5个交互计算器</p>
+</div>
+
+<div class="container">
+  <div class="toc">
+    <h4>📑 计算案例目录</h4>
+    <a href="#c1">案例1 · 久期计算</a>
+    <a href="#c2">案例2 · 久期缺口</a>
+    <a href="#c3">案例3 · 综合/净覆盖率</a>
+    <a href="#c4">案例4 · 流动性匹配率</a>
+    <a href="#c5">案例5 · 基点价值变动率</a>
+    <a href="#c6">案例6 · 压力测试</a>
+    <a href="#c7">案例7 · 量化评估表填报</a>
+    <a href="#c8">案例8 · 利率风险对冲率（正式版核心）</a>
+  </div>
+
+  <div class="tip" style="font-size:14px;"><strong>教学约定：</strong>以下案例数据均为<strong>虚构示例</strong>，仅用于演示计算方法，不代表任何真实公司。计算口径参考正式版《保险公司资产负债管理办法》（总局令2026年第4号，2027年1月1日施行）及配套财险/人身险监管指标和监测指标文件。</div>
+
+  <!-- ===== 案例1：久期计算 ===== -->
+  <div class="block" id="c1">
+    <h3>案例1 · 久期计算（Macaulay久期 & 修正久期）</h3>
+    <p><strong>背景：</strong>某公司持有一支3年期、面值100万元、票面利率4%（年付息一次）的公司债券，当前市场收益率4%。</p>
+    <h4>第一步 · 看公式</h4>
+    <div class="formula">
+      <span class="fn">Macaulay久期</span>
+      D = Σ(t × CFₜ ÷ (1+r)ᵗ) ÷ P
+      <span class="fvar">P = Σ(CFₜ ÷ (1+r)ᵗ)，即债券现值（市场价格）</span>
+    </div>
+    <h4>第二步 · 代入算</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>期数 t</th><th>现金流 CFₜ（万元）</th><th>折现因子 (1+r)⁻ᵗ</th><th>现值 CFₜ×因子</th><th>t×现值</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>4</td><td>0.9615</td><td>3.846</td><td>3.846</td></tr>
+          <tr><td>2</td><td>4</td><td>0.9246</td><td>3.698</td><td>7.396</td></tr>
+          <tr><td>3</td><td>104</td><td>0.8890</td><td>92.456</td><td>277.368</td></tr>
+          <tr><td>合计</td><td>—</td><td>—</td><td>P = 100.000</td><td>Σ = 288.610</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">
+      <span class="fn">代入</span>
+      Macaulay久期 = 288.610 ÷ 100.000 = <strong>2.886 年</strong><br>
+      修正久期 = 2.886 ÷ (1+4%) = <strong>2.775 年</strong>
+    </div>
+    <div class="tip"><strong>解读：</strong>该债券的"平均回本时间"约2.89年。若市场利率上升1%，债券价格大约下跌 2.775%（ΔP/P ≈ -修正久期×Δr）。</div>
+    <h4>第三步 · 练一练（交互计算器）</h4>
+    <div class="calc">
+      <label>债券现值 P（万元）</label>
+      <input type="number" id="pv" value="100">
+      <label>剩余年期 n</label>
+      <input type="number" id="years" value="3">
+      <label>年化收益率 r（%）</label>
+      <input type="number" id="rate" value="4">
+      <button class="btn" onclick="calcDuration()">计算久期</button>
+      <div class="result" id="durResult">点击计算按钮查看结果（假设每年现金流均等）</div>
+    </div>
+  </div>
+
+  <!-- ===== 案例2：久期缺口 ===== -->
+  <div class="block" id="c2">
+    <h3>案例2 · 规模调整后的久期缺口</h3>
+    <p><strong>背景：</strong>某寿险公司普通账户数据如下（虚构）：资产现金流修正久期5.2年、资产现金流折现值80亿元；负债现金流入修正久期6.8年、流入折现值60亿元；负债现金流出修正久期12.5年、流出折现值100亿元。</p>
+    <h4>第一步 · 看公式</h4>
+    <div class="formula">
+      <span class="fn">规模调整后的修正久期缺口</span>
+      缺口 =（资产久期×资产折现值 + 负债流入久期×流入折现值）÷ 负债流出折现值 - 负债流出久期
+    </div>
+    <h4>第二步 · 代入算</h4>
+    <div class="formula">
+      <span class="fn">计算过程</span>
+      规模调整后现金流流入久期 =（5.2×80 + 6.8×60）÷ 100 =（416 + 408）÷ 100 = 8.24 年<br>
+      久期缺口 = 8.24 - 12.5 = <strong>-4.26 年</strong>
+    </div>
+    <div class="warn"><strong>口径说明：</strong>正式版已将"有效久期缺口"从监管指标<strong>降为监测指标</strong>（无硬性阈值），原"±5年红线"仅作参考；人身险监管指标已改为"利率风险对冲率"（见案例8）。本例缺口为负，说明"短资产、长负债"，利率下行时仍有再投资风险。</div>
+    <h4>第三步 · 练一练</h4>
+    <div class="calc">
+      <label>资产现金流修正久期（年）</label>
+      <input type="number" id="durA" value="5.2">
+      <label>负债现金流流出修正久期（年）</label>
+      <input type="number" id="durL" value="12.5">
+      <button class="btn" onclick="calcGap()">计算久期缺口（简化版）</button>
+      <div class="result" id="gapResult">点击计算按钮（简化：缺口=资产久期-负债久期）</div>
+    </div>
+  </div>
+
+  <!-- ===== 案例3：覆盖率 ===== -->
+  <div class="block" id="c3">
+    <h3>案例3 · 综合/净投资收益覆盖率</h3>
+    <p><strong>背景：</strong>某公司过去5年累计综合投资收益6.5亿元，累计负债资金成本5.8亿元；过去3年累计净投资收益3.2亿元，累计负债保证成本3.0亿元。</p>
+    <h4>第一步 · 看公式</h4>
+    <div class="formula">
+      <span class="fn">综合投资收益覆盖率（5年滚动）</span>
+      覆盖率 = 过去5年累计综合投资收益 ÷ 过去5年累计负债资金成本
+      <span class="fvar">净投资收益覆盖率（3年滚动）同理，分母为负债保证成本</span>
+    </div>
+    <h4>第二步 · 代入算</h4>
+    <div class="formula">
+      <span class="fn">计算过程</span>
+      综合覆盖率 = 6.5 ÷ 5.8 = <strong>112.1%</strong>（≥100%，达标）<br>
+      净覆盖率 = 3.2 ÷ 3.0 = <strong>106.7%</strong>（≥100%，达标）
+    </div>
+    <div class="ok"><strong>解读：</strong>两项均达标，但缓冲垫不算厚。若综合收益率下降0.5个百分点，覆盖率可能跌向100%红线——低利率环境下需持续监控。</div>
+    <h4>第三步 · 练一练</h4>
+    <div class="calc">
+      <label>综合投资收益（亿元）</label>
+      <input type="number" id="inv" value="6.5">
+      <label>负债资金成本（亿元）</label>
+      <input type="number" id="cost" value="5.8">
+      <button class="btn" onclick="calcCoverage()">计算覆盖率</button>
+      <div class="result" id="covResult">点击计算按钮</div>
+    </div>
+  </div>
+
+  <!-- ===== 案例4：流动性匹配率 ===== -->
+  <div class="block" id="c4">
+    <h3>案例4 · 流动性匹配率</h3>
+    <p><strong>背景：</strong>某公司普通账户（虚构数据）：负债现金流流出修正久期8.5年、流出折现值90亿元；资产现金流修正久期6.0年、资产折现值70亿元；负债现金流流入修正久期5.0年、流入折现值30亿元；长期股权投资账面价值20亿元（期限取12年）；以物权或项目公司股权方式持有的不动产类投资资产账面价值15亿元（期限取25年）。</p>
+    <h4>第一步 · 看公式</h4>
+    <div class="formula">
+      <span class="fn">流动性匹配率</span>
+      LMR = 负债流出久期×流出折现值 ÷（资产久期×资产折现值 + 负债流入久期×流入折现值 + 12×长期股权投资账面价值 + 25×投资性房地产账面价值）
+    </div>
+    <h4>第二步 · 代入算</h4>
+    <div class="formula">
+      <span class="fn">计算过程</span>
+      分子 = 8.5 × 90 = 765<br>
+      分母 = 6.0×70 + 5.0×30 + 12×20 + 25×15 = 420 + 150 + 240 + 375 = 1185<br>
+      流动性匹配率 = 765 ÷ 1185 = <strong>0.646</strong>
+    </div>
+    <div class="tip"><strong>解读：</strong>LMR越接近1说明资产端"有钱"的久期越能覆盖负债端"出钱"的久期。本例0.646说明存在久期错配压力，需增加长久期资产配置。长期股权投资按12年、投资性房地产按25年计，正是引导长期资产配置的制度设计。</div>
+    <h4>第三步 · 练一练</h4>
+    <div class="calc">
+      <label>负债流出修正久期（年）</label>
+      <input type="number" id="dOut" value="8.5">
+      <label>负债流出折现值（亿元）</label>
+      <input type="number" id="pvOut" value="90">
+      <label>资产修正久期（年）</label>
+      <input type="number" id="dA" value="6.0">
+      <label>资产折现值（亿元）</label>
+      <input type="number" id="pvA" value="70">
+      <label>负债流入修正久期（年）</label>
+      <input type="number" id="dIn" value="5.0">
+      <label>负债流入折现值（亿元）</label>
+      <input type="number" id="pvIn" value="30">
+      <label>长期股权投资账面价值（亿元，期限12年）</label>
+      <input type="number" id="lti" value="20">
+      <label>不动产类投资资产账面价值（亿元，期限25年）</label>
+      <input type="number" id="re" value="15">
+      <button class="btn" onclick="calcLMR()">计算流动性匹配率</button>
+      <div class="result" id="lmrResult">点击计算按钮</div>
+    </div>
+  </div>
+
+  <!-- ===== 案例5：基点价值变动率 ===== -->
+  <div class="block" id="c5">
+    <h3>案例5 · 基点价值变动率（RatioDVx）</h3>
+    <p><strong>背景：</strong>某公司普通账户在六种利率情景（平移上/下、倾斜上/下、扭转上/下）下测算基点价值变动合计，取最大值（含损失吸收效应调整，最大为0）为SumDVx = 2.4亿元，公司实际资本（Capital）= 20亿元。</p>
+    <h4>第一步 · 看公式</h4>
+    <div class="formula">
+      <span class="fn">基点价值变动率</span>
+      RatioDVx = Max(SumDVx) ÷ Capital
+      <span class="fvar">SumDVx为六种情景下基点价值变动的最大不利合计；损失吸收效应调整后最大值为0</span>
+    </div>
+    <h4>第二步 · 代入算</h4>
+    <div class="formula">
+      <span class="fn">计算过程</span>
+      RatioDVx = 2.4 ÷ 20 = <strong>12%</strong>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>旧规评分区间</th><th>得分</th><th>本例（12%）</th></tr></thead>
+        <tbody>
+          <tr><td>[0, 30%]</td><td>5分（满分）</td><td class="pos">✅ 12% 落在此区间</td></tr>
+          <tr><td>(30%, 50%]</td><td>4分</td><td>—</td></tr>
+          <tr><td>(50%, 70%]</td><td>3分</td><td>—</td></tr>
+          <tr><td>(70%, 100%]</td><td>2分</td><td>—</td></tr>
+          <tr><td>&gt;100%</td><td>0分</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>解读：</strong>新规下基点价值变动率为监测指标（无硬性阈值），但旧规评分逻辑仍可作为参考。12%说明利率风险暴露处于健康区间。</div>
+  </div>
+
+  <!-- ===== 案例6：压力测试 ===== -->
+  <div class="block" id="c6">
+    <h3>案例6 · 压力测试 · 情景设计</h3>
+    <p><strong>背景：</strong>某公司以2026年末为基准，设计压力情景评估利差影响（虚构数据）。正式版办法将压力测试情景调整为<strong>轻度/重度两档</strong>（征求意见稿为轻/中/重三档），且情景涵盖<strong>资产端+负债端+资本端</strong>。</p>
+    <h4>情景设定（正式版轻/重两档）</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>情景</th><th>利率冲击</th><th>退保率冲击</th><th>权益市场</th><th>信用利差</th></tr></thead>
+        <tbody>
+          <tr><td>轻度</td><td>+50bp</td><td>+5%</td><td>-10%</td><td>+50bp</td></tr>
+          <tr><td>重度</td><td>+200bp</td><td>+20%</td><td>-30%</td><td>+200bp</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>测算结果（虚构）</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>指标</th><th>基准</th><th>轻度</th><th>重度</th></tr></thead>
+        <tbody>
+          <tr><td>综合投资收益率</td><td>4.0%</td><td>3.7%</td><td>2.5%</td></tr>
+          <tr><td>负债资金成本率</td><td>3.0%</td><td>3.0%</td><td>3.3%</td></tr>
+          <tr><td>利差</td><td class="pos">+1.0%</td><td class="pos">+0.7%</td><td class="neg">-0.8%</td></tr>
+          <tr><td>综合覆盖率</td><td class="pos">133%</td><td class="pos">123%</td><td class="neg">76%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><strong>结论：</strong>重度压力情景下利差转负、覆盖率跌破100%红线。启示：①需提前建立压力情景下的应急预案；②长期限资产配置可缓冲利率冲击；③压力测试结果应纳入业务规划和资产配置决策；④正式版将资本端纳入情景，压力测试与偿付能力进一步联动。</div>
+  </div>
+
+  <!-- ===== 案例7：量化评估表填报 ===== -->
+  <div class="block" id="c7">
+    <h3>案例7 · 量化评估表填报示例（表2-1 期限结构匹配）</h3>
+    <p><strong>背景：</strong>某寿险公司普通账户（虚构数据，单位：年/亿元），演示表2-1的填报与计算逻辑。<em>（表2-1为旧规监管规则第4号量化评估表，正式版已改用财险/人身险报表模板，本案例保留以说明久期缺口计算的实务细节。）</em></p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>项目</th><th>资产现金流</th><th>负债现金流流入</th><th>负债现金流流出</th></tr></thead>
+        <tbody>
+          <tr><td>修正久期</td><td>5.20</td><td>6.80</td><td>12.50</td></tr>
+          <tr><td>折现值（亿元）</td><td>80</td><td>60</td><td>100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">
+      <span class="fn">规模调整后的现金流流入修正久期</span>
+      =（5.20×80 + 6.80×60）÷ 100 = 8.24 年<br>
+      <span class="fn">规模调整后的修正久期缺口</span>
+      = 8.24 - 12.50 = <strong>-4.26 年</strong>
+    </div>
+    <div class="ok"><strong>填报要点：</strong>①资产端仅含可计算现金流的固定收益类资产（需规模调整）；②负债端为全口径保险业务；③长期股权投资与投资性房地产单独列示（表2-1中分别填入账面价值）；④分红/万能账户的损失吸收效应需调整。</div>
+    <div class="tip"><strong>常见错误：</strong>漏算利率衍生品（买入/卖出合约的久期与合约价值需分别计入）；忘记对资产久期做规模调整（因资产端只含固收类）。</div>
+  </div>
+
+  <!-- ===== 案例8：利率风险对冲率 ===== -->
+  <div class="block" id="c8">
+    <h3>案例8 · 利率风险对冲率（正式版核心监管指标）</h3>
+    <p><strong>背景：</strong>某寿险公司普通账户（虚构数据）：资产现金流有效久期5.2年、资产折现值80亿元；负债现金流流入有效久期6.8年、流入折现值60亿元；负债现金流流出有效久期12.5年、流出折现值100亿元；无利率衍生品持仓。</p>
+    <h4>第一步 · 看公式</h4>
+    <div class="formula">
+      <span class="fn">利率风险对冲率</span>
+      对冲率 = 现金流流入利率敏感度 ÷ 现金流流出利率敏感度<br>
+      <span class="fn">现金流流入利率敏感度</span>
+      =〔（资产现金流有效久期×折现值 + 负债流入有效久期×流入折现值 + 衍生品买入合约有效久期×名义本金 - 衍生品卖出合约有效久期×名义本金）×1%〕÷ 负债现金流流出折现值<br>
+      <span class="fn">现金流流出利率敏感度</span>
+      = 负债现金流流出有效久期 × 1%
+    </div>
+    <h4>第二步 · 代入算</h4>
+    <div class="formula">
+      <span class="fn">计算过程</span>
+      流入敏感度 =〔（5.2×80 + 6.8×60）×1%〕÷ 100 =（416 + 408）×1% ÷ 100 = 824×1% ÷ 100 = <strong>0.0824（8.24%）</strong><br>
+      流出敏感度 = 12.5 × 1% = <strong>0.125（12.5%）</strong><br>
+      利率风险对冲率 = 8.24% ÷ 12.5% = <strong>65.9%</strong>
+    </div>
+    <div class="ok"><strong>判定：</strong>65.9% 落在正式版最低监管标准 <strong>50%-150%</strong> 区间内 → <strong>达标</strong>。既没有"对冲不足"（&lt;50%），也没有"过度对冲"（&gt;150%）。</div>
+    <div class="tip"><strong>敏感性分析：</strong>若资产端久期缩短至3.0年（流入敏感度下降），如流入敏感度降至4.5%，则对冲率=4.5%÷12.5%=<strong>36%</strong>，跌破50%红线——此时还需满足附加条件"现金流流入利率敏感度不低于5%"，否则即触发监管关注。这正是正式版从"测量错配"转向"要求行动"的制度设计：<em>不只问你缺口多大，更问你实际对冲了多少。</em></div>
+    <h4>第三步 · 练一练</h4>
+    <div class="calc">
+      <label>资产现金流有效久期 × 折现值 + 负债流入有效久期 × 流入折现值（亿元·年）</label>
+      <input type="number" id="hedgeNum" value="824">
+      <label>负债现金流流出折现值（亿元）</label>
+      <input type="number" id="hedgePV" value="100">
+      <label>负债现金流流出有效久期（年）</label>
+      <input type="number" id="hedgeDur" value="12.5">
+      <button class="btn" onclick="calcHedge()">计算利率风险对冲率</button>
+      <div class="result" id="hedgeResult">点击计算按钮（对冲率 = 流入敏感度 ÷ 流出敏感度）</div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:30px;">
+    <a href="03-regulation.html" style="display:inline-block;padding:11px 30px;background:#eef3f6;color:#1e7e8c;border:1px solid #1e7e8c;border-radius:9px;font-size:14px;font-weight:600;">← 返回监管</a>
+    <a href="05-practice.html" style="display:inline-block;padding:11px 30px;background:#1e7e8c;color:#fff;border-radius:9px;font-size:14px;font-weight:600;">下一步：实战应用 →</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 案例数据均为虚构教学示例</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
