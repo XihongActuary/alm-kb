@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于西红精算 · ALM知识库</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .ab-hero{background:linear-gradient(150deg,#0b2b3b 0%,#123e52 55%,#0f3550 100%);padding:72px 24px 60px;text-align:center;position:relative;overflow:hidden}
+  .ab-hero::before{content:'';position:absolute;top:-140px;left:50%;transform:translateX(-50%);width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.10) 0%,transparent 70%)}
+  .ab-logo{width:96px;height:96px;border-radius:22px;object-fit:cover;border:2px solid rgba(43,168,189,.4);margin-bottom:26px;box-shadow:0 12px 36px rgba(0,0,0,.35);position:relative;z-index:1}
+  .ab-hero h1{font-size:40px;font-weight:800;letter-spacing:2px;color:#fff;position:relative;z-index:1}
+  .ab-hero .sub{margin-top:14px;font-size:15px;color:#bccdd5;letter-spacing:3px;position:relative;z-index:1}
+  .ab-hero .desc{margin-top:16px;font-size:14px;color:#7a95a3;max-width:600px;line-height:1.9;margin-left:auto;margin-right:auto;position:relative;z-index:1}
+  .ab-hero .creed{margin-top:24px;font-size:13px;letter-spacing:4px;color:#2ba8bd;position:relative;z-index:1}
+
+  .ab-intro{display:flex;gap:52px;align-items:flex-start;flex-wrap:wrap;justify-content:center;max-width:920px;margin:0 auto;padding:60px 28px 40px}
+  .ab-qr-side{text-align:center;flex-shrink:0}
+  .ab-qr-side .qr-img{width:190px;height:190px;border-radius:16px;border:1px solid var(--border);display:block;box-shadow:var(--shadow)}
+  .ab-qr-side .qr-label{font-size:12.5px;color:var(--text-3);letter-spacing:2px;margin-top:14px}
+  .ab-text-side{flex:1;min-width:300px;max-width:540px}
+  .ab-text-side h2{font-size:24px;font-weight:800;color:var(--text);margin-bottom:20px;line-height:1.5;border-left:4px solid var(--accent);padding-left:16px}
+  .ab-text-side p{font-size:15px;color:var(--text-2);line-height:2;margin-bottom:16px}
+  .ab-text-side .hl{color:var(--primary);font-weight:700}
+  .ab-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .ab-tags span{font-size:12.5px;padding:5px 16px;border:1px solid var(--border);border-radius:30px;background:var(--bg-2)}
+  .ab-tags span.cinnabar{color:var(--coral);border-color:rgba(205,123,74,.35)}
+  .ab-tags span.teal{color:var(--green);border-color:rgba(43,156,118,.35)}
+  .ab-tags span.amber{color:#92400e;border-color:rgba(212,160,23,.4)}
+
+  .ab-quote{max-width:820px;margin:0 auto;padding:34px 40px;background:linear-gradient(150deg,rgba(30,126,140,.05),rgba(255,255,255,.6));border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:16px;text-align:center;margin-bottom:48px}
+  .ab-quote p{font-size:16px;color:var(--text-2);line-height:2.05;letter-spacing:.5px}
+  .ab-quote p b{color:var(--primary)}
+
+  .ab-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:980px;margin:0 auto 52px;padding:0 24px}
+  @media(max-width:900px){.ab-cards{grid-template-columns:1fr}}
+  .ab-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 26px;position:relative;overflow:hidden;transition:transform .25s}
+  .ab-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .ab-card::before{content:"";position:absolute;top:0;left:0;height:4px;width:100%}
+  .ab-card.cinnabar::before{background:var(--coral)}
+  .ab-card.teal::before{background:var(--green)}
+  .ab-card.amber::before{background:var(--amber)}
+  .ab-card .ab-ico{font-size:38px;margin-bottom:16px}
+  .ab-card h3{font-size:17px;font-weight:700;color:var(--text);margin-bottom:12px}
+  .ab-card p{font-size:13.5px;color:var(--text-2);line-height:1.9;margin-bottom:14px}
+  .ab-card .ab-stat{font-size:12px;letter-spacing:2px}
+  .ab-card.cinnabar .ab-stat{color:var(--coral)}
+  .ab-card.teal .ab-stat{color:var(--green)}
+  .ab-card.amber .ab-stat{color:#92400e}
+
+  .ab-belief{max-width:720px;margin:0 auto 60px;padding:40px;background:linear-gradient(150deg,rgba(30,126,140,.06),rgba(255,255,255,.5));border:1px solid rgba(30,126,140,.25);border-radius:16px;text-align:center}
+  .ab-belief .ab-belief-ico{font-size:34px;margin-bottom:14px}
+  .ab-belief h3{font-size:20px;font-weight:800;color:var(--text);margin-bottom:16px;letter-spacing:1px}
+  .ab-belief p{font-size:14px;color:var(--text-2);line-height:2.05}
+
+  .ab-guide{max-width:800px;margin:0 auto;padding:0 24px 80px;text-align:center}
+  .ab-guide .ab-guide-title{font-size:18px;font-weight:700;letter-spacing:2px;color:var(--text);margin-bottom:22px}
+  .ab-guide .ab-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .ab-guide .ab-btns a{display:inline-block;font-size:14px;letter-spacing:1px;padding:13px 32px;border-radius:40px;transition:all .25s}
+  .ab-guide .ab-btns .primary{color:#fff;background:var(--primary);border:1px solid var(--primary)}
+  .ab-guide .ab-btns .primary:hover{background:#166a76}
+  .ab-guide .ab-btns .secondary{color:var(--text-2);border:1px solid var(--border)}
+  .ab-guide .ab-btns .secondary:hover{border-color:var(--accent);color:var(--primary)}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="about.html" class="active">关于西红精算</a>
+      <a href="index.html">知识库首页</a>
+      <a href="modules/01-foundations.html">入门认知</a>
+      <a href="modules/02-framework.html">理论框架</a>
+      <a href="modules/03-regulation.html">监管体系</a>
+      <a href="modules/04-calculations.html">计算案例</a>
+      <a href="modules/05-practice.html">实战应用</a>
+      <a href="modules/06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="ab-hero">
+  <img src="assets/logo-xihong.png" alt="西红精算Logo" class="ab-logo">
+  <h1>关于西红精算</h1>
+  <div class="sub">执两用中 · 行稳致远</div>
+  <div class="desc">一个精算师的知识分享之地。愿以微光，为精算通识添一抔土；愿以真诚，为同好者开一扇窗。<br>精算通识 · 知识分享 · 交流共进</div>
+  <div class="creed">精算通识 · 执两用中 · 双向奔赴 · 行稳致远</div>
+</div>
+
+<div class="ab-intro">
+  <div class="ab-qr-side">
+    <img src="assets/qrcode.jpg" alt="西红精算公众号二维码" class="qr-img">
+    <div class="qr-label">扫码关注「西红精算」</div>
+  </div>
+  <div class="ab-text-side">
+    <h2>精算不该是少数人的"行话"</h2>
+    <p>西红精算的初衷，源于一个朴素而长久的想法：精算，应当被更多人理解，而不是束之高阁的"行话"。我们愿为每一位<strong class="hl">有志于从事精算事业的学生</strong>，架起一座通往专业的桥梁——把考试路径、行业脉络与实务细节，用体系化、可循迹的方式分享出来；也为<strong class="hl">精算通识的普及</strong>尽一份绵薄之力，让"精算"二字从高高的神坛上走下来，走进每一个对风险与数字心怀好奇的人。</p>
+    <p>与此同时，我们也真诚地期待，为每一位<strong class="hl">对精算、对保险更感兴趣的朋友</strong>，提供一个可以交流与分享的园地。在这里，问题可以被坦然提出，经验可以被无私传递，不同的观点可以相遇、碰撞，最终汇聚成共同前行的光。</p>
+    <div class="ab-tags">
+      <span>精算通识</span>
+      <span class="cinnabar">知识分享</span>
+      <span class="teal">交流共进</span>
+      <span class="amber">行稳致远</span>
+    </div>
+  </div>
+</div>
+
+<div class="ab-quote">
+  <p>知识的意义，在于被传递；精算的价值，在于被理解。<b>愿每一个做精算的人，既心中有道，又手中有器。</b></p>
+</div>
+
+<div class="ab-cards">
+  <div class="ab-card cinnabar">
+    <div class="ab-ico">🎓</div>
+    <h3>为求学者，点亮灯塔</h3>
+    <p>面向每一位有志于精算事业的学生，提供体系化的知识分享——从精算的职业路径、行业脉络，到实务中的每一个细节，愿你在漫长的求知路上，始终有迹可循、有光可依。</p>
+    <div class="ab-stat">求知 · 体系 · 引路</div>
+  </div>
+  <div class="ab-card teal">
+    <div class="ab-ico">🌱</div>
+    <h3>为通识，添一抔土</h3>
+    <p>不堆砌术语，不讲空话套话。把精算的逻辑翻译成每个人都能读懂的语言，让风险可以被度量，让决策可以被计算——为精算通识的普及，尽一份绵薄之力。</p>
+    <div class="ab-stat">通俗 · 严谨 · 有温度</div>
+  </div>
+  <div class="ab-card amber">
+    <div class="ab-ico">🤝</div>
+    <h3>为同好者，开一扇窗</h3>
+    <p>为对精算、对保险更有兴趣的人，提供一个交流与分享的平台。你有疑问，这里有求解的路径；你有心得，这里有倾听的耳朵——让每一次交流都成为彼此的前行。</p>
+    <div class="ab-stat">交流 · 分享 · 共进</div>
+  </div>
+</div>
+
+<div class="ab-belief">
+  <div class="ab-belief-ico">⚖</div>
+  <h3>执两用中，行稳致远</h3>
+  <p>这是本知识库的哲学主线，也是西红精算的处世姿态——在资产与负债之间求平衡，在理论与实务之间求真知，在专业与通俗之间求通达。愿你在岁月静好时能未雨绸缪，在风浪来临时能从容以对。知中有行，行中有知，行稳方能致远。</p>
+</div>
+
+<div class="ab-guide">
+  <div class="ab-guide-title">继续探索 · 进入知识库</div>
+  <div class="ab-btns">
+    <a href="index.html" class="primary">进入 ALM 知识库 →</a>
+    <a href="modules/04-calculations.html" class="secondary">计算案例 · 亲手算一遍</a>
+    <a href="modules/03-regulation.html" class="secondary">监管体系 · 正式版新规</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>西红精算 · 精算通识与知识分享 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
