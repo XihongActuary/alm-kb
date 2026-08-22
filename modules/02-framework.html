@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L2 理论框架 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="01-foundations.html">入门认知</a>
+      <a href="02-framework.html" class="active">理论框架</a>
+      <a href="03-regulation.html">监管体系</a>
+      <a href="04-calculations.html">计算案例</a>
+      <a href="05-practice.html">实战应用</a>
+      <a href="06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">L2 · FRAMEWORK</div>
+  <h1>理论框架 · <span>三大匹配理论</span></h1>
+  <p>期限匹配、成本收益匹配、现金流匹配——ALM的三大支柱，以及背后的三端四表与指标体系</p>
+</div>
+
+<div class="container">
+  <div class="toc">
+    <h4>📑 本页目录</h4>
+    <a href="#s1">2.1 三端四表框架</a>
+    <a href="#s2">2.2 期限匹配：久期理论</a>
+    <a href="#s3">2.3 成本收益匹配：利差理论</a>
+    <a href="#s4">2.4 现金流匹配：流动性理论</a>
+    <a href="#s5">2.5 指标体系全景</a>
+  </div>
+
+  <!-- 2.1 三端四表 -->
+  <div class="block" id="s1">
+    <h3>2.1 三端四表：ALM的分析框架</h3>
+    <p class="lead">保险公司有三个引擎、四个仪表盘。三端四表是系统性审视公司ALM状况的标准化框架。</p>
+    <div class="grid g3">
+      <div class="card"><div class="icon i-teal">📈</div><h3>资产端</h3><p>赚钱能力 · 钱投到哪<br>债券、股票、非标、不动产</p></div>
+      <div class="card"><div class="icon i-coral">📉</div><h3>负债端</h3><p>承诺义务 · 钱欠了谁<br>保单、准备金、CSM</p></div>
+      <div class="card"><div class="icon i-blue">🛡️</div><h3>资本端 · "中"</h3><p>安全垫 · 支点<br>吸收波动、约束行为、发出信号</p></div>
+    </div>
+    <h4>四张表递进关系</h4>
+    <div class="steps">
+      <div class="step"><div class="st">资产负债表</div><div class="sd">家底清单 · 底稿</div></div>
+      <div class="step"><div class="st">利润表</div><div class="sd">赚钱账本 · 由底稿决定</div></div>
+      <div class="step"><div class="st">偿付能力表</div><div class="sd">安全体检表 · 受利润影响</div></div>
+      <div class="step"><div class="st">内含价值表</div><div class="sd">价值账本 · 最终约束</div></div>
+    </div>
+  </div>
+
+  <!-- 2.2 期限匹配 -->
+  <div class="block" id="s2">
+    <h3>2.2 期限匹配：久期理论</h3>
+    <p class="lead">期限匹配的核心标尺是<strong>久期（Duration）</strong>——衡量资产/负债对利率变化的敏感度，本质是"平均回本时间"。</p>
+    <div class="formula">
+      <span class="fn">Macaulay久期</span>
+      D = Σ(t × CFₜ ÷ (1+r)ᵗ) ÷ P
+      <span class="fvar">其中：CFₜ为第t期现金流，r为收益率，P为债券价格</span>
+    </div>
+    <div class="formula">
+      <span class="fn">修正久期</span>
+      修正久期 = Macaulay久期 ÷ (1+r)
+      <span class="fvar">近似度量利率变动1%时价格的百分比变动：ΔP/P ≈ -修正久期 × Δr</span>
+    </div>
+    <div class="two-col">
+      <div class="col-info"><h4>久期的含义</h4><ul><li>久期越长，对利率越敏感</li><li>资产久期 &lt; 负债久期 = 典型"短资产长负债"</li><li>利率下行时，资产缩水小于负债缩水（表面有利），但再投资风险累积</li></ul></div>
+      <div class="col-warn"><h4>久期缺口的风险</h4><ul><li>缺口 = 资产久期 - 负债久期</li><li>中国寿险业普遍缺口达-7~-8年</li><li>正式版将有效久期缺口降为监测指标（原±5年口径作参考），监管指标改为利率风险对冲率（50%-150%）</li></ul></div>
+    </div>
+    <div class="tip"><strong>核心结论：</strong>缺口越大，利率变动时净资产蒸发越多——这是期限匹配要解决的根本矛盾。</div>
+  </div>
+
+  <!-- 2.3 成本收益匹配 -->
+  <div class="block" id="s3">
+    <h3>2.3 成本收益匹配：利差理论</h3>
+    <p class="lead">成本收益匹配的本质：<strong>投资收益 ≥ 负债成本</strong>，避免利差损。</p>
+    <div class="two-col">
+      <div class="col-info"><h4>分子：投资收益</h4><ul><li>净投资收益：利息+股息+租金（稳定部分）</li><li>综合投资收益：净收益+资本利得+公允价值变动</li><li>综合收益率更能反映真实投资能力</li></ul></div>
+      <div class="col-info"><h4>分母：负债成本</h4><ul><li>资金成本：保证利益+非保证利益</li><li>保证成本：预定利率对应成本（刚性）</li><li>非保证成本：分红、万能结算（弹性）</li></ul></div>
+    </div>
+    <div class="formula">
+      <span class="fn">利差（核心观测指标）</span>
+      利差 = 综合投资收益率 - 负债资金成本率
+      <span class="fvar">利差＞0 = 利差益（赚钱），利差＜0 = 利差损（亏钱）</span>
+    </div>
+    <div class="warn"><strong>利差损的可怕之处：</strong>一旦形成，可能需要十年消化。1990年代8%-10%预定利率保单的教训，至今仍在影响行业。</div>
+  </div>
+
+  <!-- 2.4 现金流匹配 -->
+  <div class="block" id="s4">
+    <h3>2.4 现金流匹配：流动性理论</h3>
+    <p class="lead">现金流匹配要求"每个时点有钱可用"——中短期内获得充足资金以支付到期债务。</p>
+    <div class="two-col">
+      <div class="col-info"><h4>核心方法</h4><ul><li>分账户预测未来现金流（普通/传统/分红/万能/独立账户）</li><li>基本情景 + 压力情景双轨测试</li><li>压力情景：保费下降 + 退保上升</li></ul></div>
+      <div class="col-warn"><h4>常见风险</h4><ul><li>集中退保：现金流预测失效</li><li>再投资风险：到期资金只能低息再投</li><li>资产变现能力骤降：市场危机时"想卖卖不掉"</li></ul></div>
+    </div>
+    <div class="ok"><strong>一个反直觉的事实：</strong>"每个时点有钱可用"也未必安全——还要考虑资产的变现能力和再投资收益率，这就是为什么流动性管理需要压力测试。</div>
+  </div>
+
+  <!-- 2.5 指标体系全景 -->
+  <div class="block" id="s5">
+    <h3>2.5 指标体系全景</h3>
+    <p>正式版新规建立了"监管指标+监测指标"双层体系（以人身险为例）：</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>维度</th><th>监管指标（人身险）</th><th>阈值</th><th>监测指标（人身险8项）</th></tr></thead>
+        <tbody>
+          <tr><td>期限维度</td><td>利率风险对冲率</td><td>50%-150%</td><td>有效久期缺口、基点价值变动率</td></tr>
+          <tr><td>收益维度</td><td>综合/净投资收益覆盖率</td><td>≥100%</td><td>利差三、利差四、三类压力情景利差</td></tr>
+          <tr><td>流动性维度</td><td>流动性覆盖率</td><td>≥100%</td><td>流动性匹配率</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>双层逻辑：</strong>监管指标是"高考分数线"（不达标不行），监测指标是"平时月考排名"（趋势恶化要警惕）。前者守住生存底线，后者提前发现风险。<em>财险另有3项监管指标（沉淀资金覆盖率、收入覆盖率、流动性覆盖率）+4项监测指标。</em></div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:30px;">
+    <a href="01-foundations.html" style="display:inline-block;padding:11px 30px;background:#eef3f6;color:#1e7e8c;border:1px solid #1e7e8c;border-radius:9px;font-size:14px;font-weight:600;">← 返回入门</a>
+    <a href="03-regulation.html" style="display:inline-block;padding:11px 30px;background:#1e7e8c;color:#fff;border-radius:9px;font-size:14px;font-weight:600;">下一步：监管体系 →</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
