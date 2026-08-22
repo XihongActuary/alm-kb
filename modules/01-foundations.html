@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L1 入门认知 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="01-foundations.html" class="active">入门认知</a>
+      <a href="02-framework.html">理论框架</a>
+      <a href="03-regulation.html">监管体系</a>
+      <a href="04-calculations.html">计算案例</a>
+      <a href="05-practice.html">实战应用</a>
+      <a href="06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">L1 · FOUNDATIONS</div>
+  <h1>入门认知 · <span>什么是资产负债管理</span></h1>
+  <p>先回答三个问题：ALM是什么？为什么重要？监管如何演进？——建立整体认知框架</p>
+</div>
+
+<div class="container">
+  <div class="toc">
+    <h4>📑 本页目录</h4>
+    <a href="#s1">1.1 ALM的定义</a>
+    <a href="#s2">1.2 为什么重要</a>
+    <a href="#s3">1.3 中国监管演进</a>
+    <a href="#s4">1.4 国际对标：Solvency II</a>
+    <a href="#s5">1.5 执两用中：哲学主线</a>
+  </div>
+
+  <!-- 1.1 定义 -->
+  <div class="block" id="s1">
+    <h3>1.1 什么是资产负债管理（ALM）</h3>
+    <p class="lead"><strong>资产负债管理（Asset-Liability Management, ALM）</strong>，是指保险公司根据公司发展战略、经营目标和风险偏好，制定、执行、评估和调整资产负债相关的政策和程序，维持资产与负债的合理匹配，降低资产负债错配风险的过程。</p>
+    <div class="tip">
+      <strong>一句话理解：</strong>ALM就是让"钱怎么投"（资产端）和"钱怎么还"（负债端）在期限、收益、现金流三个维度上对得上，同时让资本端（安全垫）足够厚。
+    </div>
+    <h4>三大管理目标</h4>
+    <div class="grid g3">
+      <div class="col-info" style="border-left-color:#1e7e8c;">
+        <h4 style="color:#1e7e8c;">期限结构匹配</h4>
+        <ul><li>资产与负债在较长期限结构上合理匹配</li><li>提升公司经济价值</li><li>防范利率风险与再投资风险</li></ul>
+      </div>
+      <div class="col-good">
+        <h4>成本收益匹配</h4>
+        <ul><li>资产收益覆盖负债成本</li><li>具备持续盈利能力</li><li>防范利差损风险</li></ul>
+      </div>
+      <div class="col-warn">
+        <h4>流动性匹配</h4>
+        <ul><li>短期内获得充足资金支付到期债务</li><li>维持流动性充足</li><li>防范流动性风险</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 为什么重要 -->
+  <div class="block" id="s2">
+    <h3>1.2 为什么ALM如此重要</h3>
+    <p>保险业天然是"负债驱动"的行业——先收保费（负债），后做投资（资产）。保费承诺了未来的赔付责任，这份责任可能是几十年后的。这决定了保险公司的经营本质是一场"跨期平衡"。</p>
+    <div class="two-col">
+      <div class="col-warn">
+        <h4>历史教训：利差损之痛</h4>
+        <ul>
+          <li>1990年代曾销售预定利率8%-10%的保单</li>
+          <li>随后利率长期下行，投资收益无法覆盖保证成本</li>
+          <li>潜在利差损规模一度达数百亿元，行业消化了十几年</li>
+        </ul>
+      </div>
+      <div class="col-info">
+        <h4>当下的三重冲击</h4>
+        <ul>
+          <li><strong>低利率：</strong>10年期国债从3.9%降至1.7%附近，存量保单保证利率"焊死"</li>
+          <li><strong>2026新规：</strong>从评分制到阈值制，4大硬指标设定红线</li>
+          <li><strong>IFRS17：</strong>利率波动同时冲击资产与负债两端，利润表波动加大</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 中国监管演进 -->
+  <div class="block" id="s3">
+    <h3>1.3 中国ALM监管演进</h3>
+    <div class="steps">
+      <div class="step"><div class="sn">第一阶段</div><div class="st">2018年 · 试运行</div><div class="sd">发布监管规则1-5号，建立量化评估框架</div></div>
+      <div class="step"><div class="sn">第二阶段</div><div class="st">2019年 · 暂行办法</div><div class="sd">《资产负债管理监管暂行办法》，评分制评估</div></div>
+      <div class="step"><div class="sn">第三阶段</div><div class="st">2025年 · 征求意见稿</div><div class="sd">《保险公司资产负债管理办法》，从评分制转向阈值制</div></div>
+      <div class="step"><div class="sn">第四阶段</div><div class="st">2026年 · 正式公布</div><div class="sd">总局令2026年第4号发布，配套财险/人身险监管指标和监测指标文件</div></div>
+      <div class="step"><div class="sn">第五阶段</div><div class="st">2027年 · 正式施行</div><div class="sd">监管指标+监测指标体系（财险3+4、人身险4+8），独立部门+信息共享+长周期考核</div></div>
+    </div>
+    <div class="tip">
+      <strong>范式转移：</strong>从"相对评价"（考排名次，A/B/C/D评分）到"绝对评价"（达标/不达标，利率风险对冲率50%-150%红线）——这是正式版新规最本质的变化。
+    </div>
+  </div>
+
+  <!-- 1.4 国际对标 -->
+  <div class="block" id="s4">
+    <h3>1.4 国际对标：Solvency II 三支柱</h3>
+    <p>欧盟Solvency II是国际最成熟的保险监管框架，其"三支柱"结构对中国ALM监管有重要借鉴意义：</p>
+    <div class="grid g3">
+      <div class="col-info"><h4>支柱一 · 定量要求</h4><ul><li>资产负债的市场一致性估值</li><li>偿付能力资本要求（SCR）</li><li>最低资本要求（MCR）</li></ul></div>
+      <div class="col-info"><h4>支柱二 · 定性要求</h4><ul><li>治理与风险管理体系</li><li>自有风险与偿付能力评估（ORSA）</li><li>监管审查流程</li></ul></div>
+      <div class="col-info"><h4>支柱三 · 报告披露</h4><ul><li>监管报告（Supervisory Reporting）</li><li>公开披露（SFCR）</li><li>数据模型（DPM/XBRL）</li></ul></div>
+    </div>
+    <div class="ok">
+      <strong>对照中国：</strong>监管规则第4号（量化评估）≈ 支柱一；2026新规的治理与考核要求 ≈ 支柱二；监管规则第5号（报告编制）≈ 支柱三。中国监管正在向国际成熟框架靠拢。
+    </div>
+  </div>
+
+  <!-- 1.5 哲学主线 -->
+  <div class="block" id="s5">
+    <h3>1.5 执两用中：ALM的哲学主线</h3>
+    <p>ALM不仅是一门技术，更是一种平衡智慧。用"执两用中"概括：</p>
+    <div class="steps">
+      <div class="step"><div class="sn">道</div><div class="st">平衡</div><div class="sd">ALM的终极目标：资产负债动态平衡</div></div>
+      <div class="step"><div class="sn">一</div><div class="st">一张表</div><div class="sd">资产负债表：左端资产、右端负债、中间资本</div></div>
+      <div class="step"><div class="sn">二</div><div class="st">两端</div><div class="sd">资产端与负债端相互约束、双向奔赴</div></div>
+      <div class="step"><div class="sn">三</div><div class="st">三匹配</div><div class="sd">期限+成本收益+现金流，三根支柱</div></div>
+      <div class="step"><div class="sn">万</div><div class="st">万千策略</div><div class="sd">三仓法、动态ALM、压力测试等工具箱</div></div>
+    </div>
+    <p style="text-align:center;margin-top:16px;"><strong style="color:#1e7e8c;">资产负债表是一架天平——左端资产、右端负债、中间资本为支点。执两用中，行稳致远。</strong></p>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:30px;">
+    <span></span>
+    <a href="02-framework.html" style="display:inline-block;padding:11px 30px;background:#1e7e8c;color:#fff;border-radius:9px;font-size:14px;font-weight:600;">下一步：理论框架 →</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
