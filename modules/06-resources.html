@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L6 术语与资源 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="01-foundations.html">入门认知</a>
+      <a href="02-framework.html">理论框架</a>
+      <a href="03-regulation.html">监管体系</a>
+      <a href="04-calculations.html">计算案例</a>
+      <a href="05-practice.html">实战应用</a>
+      <a href="06-resources.html" class="active">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">L6 · RESOURCES</div>
+  <h1>术语与资源 · <span>随查随用</span></h1>
+  <p>32个核心术语速查 · 13篇系列文章（含正式版新规解读）· 科技信息图 · 法规要点</p>
+</div>
+
+<div class="container">
+  <!-- 术语速查 -->
+  <div class="block" id="glossary">
+    <h3>核心术语速查表（按类别）</h3>
+    <p>每个术语含含义、计算公式/内容、用途。完整版含32个术语。</p>
+
+    <h4>① 框架与哲学类</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>术语</th><th>含义</th><th>公式/内容</th></tr></thead>
+        <tbody>
+          <tr><td>执两用中</td><td>把握两端、用好中道的哲学</td><td>道→一→二→三→万</td></tr>
+          <tr><td>三端四表</td><td>资产/负债/资本端 + 四张报表</td><td>资产负债表为底稿</td></tr>
+          <tr><td>三匹配</td><td>期限/成本收益/现金流匹配</td><td>ALM三大支柱</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>② 期限匹配类</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>术语</th><th>含义</th><th>公式/阈值</th></tr></thead>
+        <tbody>
+          <tr><td>久期</td><td>平均回本时间/利率敏感度</td><td>Σ(t·CFt/(1+r)ᵗ)÷P</td></tr>
+          <tr><td>利率风险对冲率</td><td>现金流流入利率敏感度÷流出利率敏感度</td><td><strong>人身险监管指标，50%-150%</strong></td></tr>
+          <tr><td>有效久期缺口</td><td>含权调整后的期限错配</td><td>正式版降为监测指标（原±5年硬门槛口径作参考）</td></tr>
+          <tr><td>修正久期缺口</td><td>简化版期限错配</td><td>监测指标（正式版并入有效久期缺口口径）</td></tr>
+          <tr><td>基点价值变动率</td><td>利率1bp对资本影响</td><td>RatioDVx=Max(SumDVx)÷Capital</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>③ 成本收益类</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>术语</th><th>含义</th><th>公式/阈值</th></tr></thead>
+        <tbody>
+          <tr><td>综合投资收益率</td><td>含资本利得的收益水平</td><td>（净收益+已实现+公允变动）÷平均资产</td></tr>
+          <tr><td>综合覆盖率</td><td>全部收益覆盖成本</td><td>监管指标，5年滚动≥100%</td></tr>
+          <tr><td>净覆盖率</td><td>核心收益覆盖保证成本</td><td>监管指标，3年滚动≥100%</td></tr>
+          <tr><td>利差三/四</td><td>会计收益率/新增固收到期收益率与成本之差</td><td>监测指标（正式版定义对调）</td></tr>
+          <tr><td>利差损</td><td>收益无法覆盖成本的亏损</td><td>防范核心风险</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>④ 现金流/流动性类</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>术语</th><th>含义</th><th>公式/阈值</th></tr></thead>
+        <tbody>
+          <tr><td>流动性覆盖率LCR</td><td>压力下活钱覆盖净流出</td><td>监管指标，≥100%</td></tr>
+          <tr><td>流动性匹配率</td><td>久期加权匹配度</td><td>监测指标（人身险），12年/25年参数</td></tr>
+          <tr><td>沉淀资金覆盖率</td><td>沉淀资金÷中长期资产</td><td><strong>财险监管指标</strong>，无中长期资产取100%</td></tr>
+          <tr><td>收入覆盖率</td><td>三年服务收入+综合收益÷三年综合成本</td><td><strong>财险监管指标</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>⑤ 工具与策略类</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>术语</th><th>含义</th><th>核心内容</th></tr></thead>
+        <tbody>
+          <tr><td>三仓法</td><td>按期限分仓管理</td><td>短仓/中仓/长仓</td></tr>
+          <tr><td>动态ALM</td><td>多情景滚动模拟</td><td>静态→动态→随机</td></tr>
+          <tr><td>压力测试</td><td>极端情景演练</td><td>轻/中/重三层</td></tr>
+          <tr><td>红利平滑</td><td>丰年留粮、欠年放粮</td><td>分红特别储备</td></tr>
+          <tr><td>报行合一</td><td>费用管控政策</td><td>压降渠道费用</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>完整版：</strong>六大类别32个术语的完整速查表（含每个术语的详细用途说明），可在公众号版"术语速查表"中查看。</div>
+  </div>
+
+  <!-- 系列文章 -->
+  <div class="block" id="articles">
+    <h3>系列文章 · 全系列13篇（新样式）</h3>
+    <p>从哲学主线到实战工具，从基础理论到正式版新规解读，一脉相承。每篇均为独立知识页，点击阅读。</p>
+    <div class="grid g3">
+      <a class="card" href="../articles/00_序章.html"><div class="icon i-purple">📖</div><h3>序章 · 天平</h3><p>保险公司绕不开的那架天平——为什么资产负债表是一架天平？ALM为何成为每一家保险公司的"必修课"？哲学起点：执两用中。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/01_执两.html"><div class="icon i-teal">⚖️</div><h3>01 · 执两</h3><p>从三端四表到一表两端。资产端、负债端、资本端三大视角，四张报表全景审视，一张资产负债表如何承载整个ALM逻辑。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/02_时间.html"><div class="icon i-blue">⏱️</div><h3>02 · 时间</h3><p>期限匹配与久期管理。久期是什么？为什么寿险业普遍"短资产、长负债"？期限结构匹配的第一性原理与修正久期缺口。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/03_利率.html"><div class="icon i-coral">📉</div><h3>03 · 利率</h3><p>利率风险与利差管理。低利率时代利差损阴影逼近，从1990年代利差损的历史教训，到当代利率风险管理框架。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/04_现金.html"><div class="icon i-green">💧</div><h3>04 · 现金</h3><p>现金流匹配与流动性。"每个时点有钱可用"背后的再投资风险、集中退保风险，以及流动性管理的完整框架。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/05_变局.html"><div class="icon i-amber">🌪️</div><h3>05 · 变局</h3><p>从"硬杠杠"到"双向奔赴"。低利率、新规、IFRS17三重冲击下，监管逻辑从"管指标"转向"管行为"的底层重构。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/06_瘦身.html"><div class="icon i-green">✂️</div><h3>06 · 瘦身</h3><p>负债端如何主动降成本。保证成本、非保证成本、费用成本三层管控，报行合一与预定利率动态调整机制。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/07_守底.html"><div class="icon i-coral">🛡️</div><h3>07 · 守底</h3><p>资产端如何构建底线+弹性。固收打底、权益增厚、不动产与另类配置，资产端的"底线思维"与收益弹性平衡。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/08_双向.html"><div class="icon i-blue">🤝</div><h3>08 · 双向</h3><p>从资产追负债到双向奔赴。资产与负债如何真正协同？独立部门、信息共享、长周期考核的制度逻辑。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/09_利器.html"><div class="icon i-teal">🧰</div><h3>09 · 利器</h3><p>ALM四大工具详解。久期缺口、基点价值、压力测试、动态ALM——精算师手中应对资产负债错配的"手术刀"。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/10_筑基.html"><div class="icon i-purple">🏗️</div><h3>10 · 筑基</h3><p>ALM的制度、人才与文化建设。组织架构怎么搭、专业人才怎么培养、管理文化怎么沉淀——ALM的"地基工程"。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/11_终章.html"><div class="icon i-purple">🏁</div><h3>终章 · 总结</h3><p>十篇之后，天平仍在转动。全系列收官，把十篇的逻辑串成一张完整的ALM全景图与行动路线。</p><span class="more">阅读</span></a>
+      <a class="card" href="../articles/12_正式版新规解读.html" style="border:1px solid rgba(30,126,140,.5);"><div class="icon i-amber">📜</div><h3>第12篇 · 正式版新规解读</h3><p>正式版《保险公司资产负债管理办法》解读——总局令2026年第4号，从"征求意见稿"到"落地"的十二大变化：指标重构、时间表、过渡期。</p><span class="more">阅读</span></a>
+    </div>
+  </div>
+
+  <!-- 信息图 -->
+  <div class="block" id="infographics">
+    <h3>科技风信息图</h3>
+    <p>一图读懂系列核心逻辑（点击放大查看）</p>
+    <div class="grid g3">
+      <a class="card" style="padding:10px;" href="../assets/tech_ch2_time.png"><img src="../assets/tech_ch2_time.png" alt="第2篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第2篇 · 时间</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch3_rate.png"><img src="../assets/tech_ch3_rate.png" alt="第3篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第3篇 · 利率</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch4_cash.png"><img src="../assets/tech_ch4_cash.png" alt="第4篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第4篇 · 现金</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch5_change.png"><img src="../assets/tech_ch5_change.png" alt="第5篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第5篇 · 变局</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch6_slim.png"><img src="../assets/tech_ch6_slim.png" alt="第6篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第6篇 · 瘦身</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch7_bottom.png"><img src="../assets/tech_ch7_bottom.png" alt="第7篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第7篇 · 守底</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch8_dual.png"><img src="../assets/tech_ch8_dual.png" alt="第8篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第8篇 · 双向</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch9_tool.png"><img src="../assets/tech_ch9_tool.png" alt="第9篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第9篇 · 利器</p></a>
+      <a class="card" style="padding:10px;" href="../assets/tech_ch10_foundation.png"><img src="../assets/tech_ch10_foundation.png" alt="第10篇信息图" style="width:100%;border-radius:8px;"><p style="text-align:center;margin-top:8px;font-weight:700;">第10篇 · 筑基</p></a>
+    </div>
+  </div>
+
+  <!-- 法规要点 -->
+  <div class="block" id="regulation">
+    <h3>法规要点速览</h3>
+    <p>正式版新规为现行有效文件，旧规页面保留作历史对照。</p>
+    <div class="grid g3">
+      <a class="card" href="regulation-final.html" style="border:1px solid rgba(30,126,140,.5);">
+        <div class="icon i-amber">📜</div>
+        <h3>《保险公司资产负债管理办法》（正式版）</h3>
+        <p>总局令2026年第4号，2027年1月1日施行，废止2019暂行办法及1-5号规则；财险3项监管指标+4项监测指标、人身险4项监管指标+8项监测指标；三大制度创新；三年过渡期、2026年四季度首次报送、年度报告4月30日前。</p>
+        <span class="more">进入正式版知识库</span>
+      </a>
+      <a class="card" href="regulation-draft.html">
+        <div class="icon i-teal">📜</div>
+        <h3>《管理办法》征求意见稿（历史对照）</h3>
+        <p>2025年12月发布、六章五十一条，已被正式版取代。保留用于新旧对比，理解"从画蓝图到交钥匙"的演进脉络。</p>
+        <span class="more">查看对照</span>
+      </a>
+      <div class="card">
+        <div class="icon i-purple">🧾</div>
+        <h3>旧规：监管规则第4号 / 第5号</h3>
+        <p>第4号量化评估（评分制：期限30%+成本收益40%+现金流30%）与第5号报告制度，正式版施行后废止，保留作历史参考与计算逻辑借鉴。</p>
+        <p style="margin-top:8px;"><a href="regulation-rule4.html" style="color:#1e7e8c;font-weight:700;">第4号量化评估 →</a>　<a href="regulation-rule5.html" style="color:#1e7e8c;font-weight:700;">第5号报告制度 →</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:30px;">
+    <a href="05-practice.html" style="display:inline-block;padding:11px 30px;background:#eef3f6;color:#1e7e8c;border:1px solid #1e7e8c;border-radius:9px;font-size:14px;font-weight:600;">← 返回实战应用</a>
+    <a href="../index.html" style="display:inline-block;padding:11px 30px;background:#1e7e8c;color:#fff;border-radius:9px;font-size:14px;font-weight:600;">返回首页 →</a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
