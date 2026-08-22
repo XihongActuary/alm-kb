@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第3篇 用中·利率：利率风险与利差管理 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="../modules/01-foundations.html">入门认知</a>
+      <a href="../modules/02-framework.html">理论框架</a>
+      <a href="../modules/03-regulation.html">监管体系</a>
+      <a href="../modules/04-calculations.html">计算案例</a>
+      <a href="../modules/05-practice.html">实战应用</a>
+      <a href="../modules/06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">第3篇 · ALM系列</div>
+  <h1>用中·利率：利率风险与利差管理</h1>
+  <p>执两用中 · ALM系列 · 精算师手记</p>
+</div>
+
+<div class="crumb"><a href="../index.html">首页</a><span>›</span><a href="../modules/06-resources.html">术语资源</a><span>›</span>第3篇 用中·利率：利率风险与利差管理</div>
+
+<div class="container">
+<div style="max-width:860px;margin:0 auto;background:#fff;border:1px solid #e0eaee;border-radius:16px;padding:36px 32px;">
+<!-- Core Argument -->
+<table style="max-width:860px;margin:16px auto;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #1e7e8c;border-radius:12px;" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="padding:20px 28px;font-size:15px;color:#4a6270;line-height:1.8;">
+      <strong style="color:#1e7e8c;">核心论点：</strong>投资收益应该覆盖负债成本，"分子≥分母"是ALM的生死线。综合投资收益覆盖率（5年宽口径）和净投资收益覆盖率（3年严口径）两个指标，一"宽"一"严"，双管齐下。新规将评价周期拉长至3-5年，引导长期经营——周期观在此首次出场：不看一年得失，看3-5年趋势。利差三/四是"雷达"而非"底线"——底线之上还有预警空间。
+    </td>
+  </tr>
+</table>
+
+<!-- Main Content -->
+<table style="max-width:900px;margin:0 auto;padding:0 24px;" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="padding:48px 0 80px;">
+
+      <!-- 一、引言 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">一、引言</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        上篇拆解了久期管理——时间对齐，是ALM三匹配的第一关。但时间对齐了还不够。<br><br>
+        想象这样一个场景：你承诺给孩子每年8%的回报，但你自己投资只能赚到3%。时间没错配——钱也投出去了——但<strong style="color:#1e7e8c;">收益覆盖不了成本</strong>，每一年都在亏1%。<br><br>
+        这就是<strong style="color:#1e7e8c;">利差损</strong>——保险公司最怕的"隐形杀手"。<br><br>
+        作为一个精算师，见过太多"时间对得上、但收益对不上"的案例。上篇提到的日本寿险业惨剧（60万亿日元利差损、7家公司破产），根源不仅是时间错配，更是<strong style="color:#1e7e8c;">成本收益错配</strong>：负债端保证利率4-6%，资产端投资收益暴跌至2%以下，每张保单都在"倒贴"。中国90年代也曾经历过——保险公司卖出了8%-10%预定利率的保单，后来利率一路跌到2%，高盛估计潜在利差损约<strong style="color:#1e7e8c;">320-760亿元</strong>。<br><br>
+        本篇要回答的核心问题：<em style="color:#1a2e35;font-style:normal;font-weight:600;">什么是利差损？成本收益匹配怎么衡量？综合覆盖率和净覆盖率有什么区别？利差三/四为什么是"雷达"而不是"底线"？周期观在此如何首次出场？</em>
+      </p>
+
+      <!-- 二、核心概念拆解 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">二、核心概念拆解</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">五个核心概念，根据各自特点灵活选配解读模块——不是每个概念都需要"怎么算"，但每个都要让你看懂</p>
+
+      <!-- 概念1：利差损 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念1：利差损——分子小于分母的"隐形杀手"</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>利差 = 资产端实际收益率 - 负债端实际资金成本率。利差损就是投资收益低于负债成本的状态——分子（投资收益）小于分母（负债成本），卖得越多亏得越多
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>利差 = 资产端实际收益率 - 负债端实际资金成本率。利差>0为利差益（赚钱），利差<0为利差损（亏钱）。利差损累积 = 每年亏损 × 保单存量规模 × 剩余年限
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">为什么重要：</span>利差损有三个可怕特征——长期锁定（保单可能管30-50年）、规模巨大（百万级保单×小利差=天文数字）、难以对冲（市场上找不到30年稳定收益的投资品种）
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：利差损就像你承诺给朋友每年8%的利息借钱，结果自己只能赚3%，每借一笔就亏一笔。借得越多，亏得越惨——而且承诺30年不能反悔
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念2：综合投资收益覆盖率 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念2：综合投资收益覆盖率——5年宽口径的"总账"</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>衡量过去5年保险公司投资赚的钱是否足以覆盖负债端全部资金成本。分子包含所有投资收益（利息+股息+已实现差价+公允价值变动），分母包含全部负债成本（保证成本+非保证成本）
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>综合投资收益覆盖率 = 过去5年平均综合投资收益率 ÷ 过去5年平均负债资金成本率 × 100%。阈值≥100%，低于100%说明投资赚的钱不够付利息
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">常见误区：</span>很多人以为"含公允价值变动"是虚的。其实公允价值变动反映的是管理层已经实现的资产配置决策效果——如果5年平均下来还达不到100%，说明资产配置策略本身就有问题，不是"浮盈浮亏"能解释的
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：综合覆盖率是"5年总账"——过去5年投资赚的钱（包括浮盈浮亏），够不够付客户全部利息？≥100%就是安全，低于100%就得动用存款补窟窿
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念3：净投资收益覆盖率 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念3：净投资收益覆盖率——3年严口径的"底线"</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>衡量过去3年保险公司稳定的投资收益（仅利息+股息，不含浮盈浮亏）能否覆盖负债端的保证成本（刚性承诺，不可调节）。这是最严格的"生死底线"
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>净投资收益覆盖率 = 过去3年平均净投资收益率 ÷ 过去3年平均负债保证成本率 × 100%。阈值≥100%——低于100%意味着连最稳定的收益都付不起最基本的承诺
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">为什么重要：</span>分子不含浮盈浮亏，反映最稳定的"确定性收益"；分母只含保证成本，口径最严——真正检验公司能不能靠"利息股息"活着。这是监管的"最后一道红线"
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：净覆盖率是"3年底线账"——只看利息和股息这类稳赚的钱，能不能付最基本的承诺？靠炒股赚的不算，应该靠"确定性收益"活着。这是生死线
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念4：利差三/四 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念4：利差三/四——监测"雷达"而非"底线"</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>利差三 = 新增资产到期收益率 - 新业务负债最低要求回报率（增量口径，看"新做的生意"赚不赚钱）；利差四 = 近三年平均会计投资收益率 - 近三年平均负债保证成本率（存量口径，看"已有资产组合"还撑不撑得住）
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">为什么重要：</span>作为监测指标而非监管指标，提供预警空间——覆盖率≥100%是底线达标，但利差三持续为负预示新业务在"亏着卖"，利差四持续收窄说明存量资产组合的覆盖能力在弱化
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">实战应用：</span>覆盖率达标但利差三持续为负的公司，需要警惕"新业务在恶化存量质量"——今天达标是因为存量资产还行，但新业务一直在"失血"，3-5年后存量到期，问题就会爆发
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：利差三看"新做的生意赚不赚钱"，利差四看"老资产还撑不撑得住"——都是"雷达"而非"底线"。底线告诉你"能不能活着"，雷达告诉你"危险在靠近"
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念5：分母端三层成本 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念5：分母端三层成本——保证/非保证/费用</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>负债端成本不是单一数字，而是三层结构：保证成本（如预定利率，刚性不可调）、非保证成本（分红/万能结算利率，弹性可调）、费用成本（渠道佣金+运营费用，可降本增效）
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>保证成本 = 传统险预定利率 / 分红险保证利率 / 万能险最低保证利率；非保证成本 = 分红红利 / 万能结算利率超出保证部分；费用成本 = 获取成本 + 维持成本 + 管理成本
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">实战应用：</span>改善覆盖率，可以从"缩小分母"入手——降低预定利率（监管已推动）、推分红险（非保证成本可调）、报行合一（压降费用成本）。主动管理分母，比被动期待分子更容易
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：分母端三层成本就像三层蛋糕——底层是"刚性要付的"（保证利息），中层是"看行情付的"（分红结算），顶层是"可以挤掉的"（渠道费用）。底层刚性不能砍，中层弹性可以调，顶层可以降本增效
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 利差损三种状态 -->
+      <table style="width:100%;background:#fff8f5;border-left:4px solid #cd7b4a;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#cd7b4a;margin:0 0 8px 0;">⚠ 利差损的本质——三种状态</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              <strong style="color:#cd7b4a;">利差益（分子 > 分母）：</strong>投资收益高于负债成本 → 盈利状态。但利差益不是越大越好——过大利差益可能意味着产品定价过低，客户利益受损，不利于长期竞争力。<br><br>
+              <strong style="color:#cd7b4a;">利差零（分子 = 分母）：</strong>投资收益恰好覆盖负债成本 → 刚好打平。看似安全，但一旦利率下行，立即转为利差损——安全边际为零。<br><br>
+              <strong style="color:#cd7b4a;">利差损（分子 < 分母）：</strong>投资收益低于负债成本 → 亏损状态。寿险保单可能管30-50年，利差损一旦形成就长期锁定。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 三、重点主题 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">三、重点主题 · 利差损的深层逻辑</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">在案例之前，先讲两个关键视角——它们决定了你对利差损的理解深度</p>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #2ba8bd;border-radius:12px;margin-bottom:20px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:32px 32px;">
+            <p style="font-size:18px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;">主题1：利差损的「潜伏期与爆发期」——为什么当期盈利不代表安全？</p>
+            <p style="font-size:13px;color:#7a95a3;margin:0 0 20px 0;font-weight:500;">用"温水煮青蛙"比喻理解利差损的隐蔽性——账面上看不出来，一旦爆发就是系统性危机</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">作为一个精算师，最怕的不是"当期亏损"的公司，而是<strong style="color:#1e7e8c;">"当期盈利但利差持续收窄"</strong>的公司。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">为什么？因为利差损有<strong style="color:#1e7e8c;">潜伏期</strong>。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">打个比方。利差损就像<strong style="color:#1e7e8c;">温水煮青蛙</strong>——水温每年只升0.5度，青蛙觉得"还能忍"，但等到水温升到一定程度，想跳已经跳不出来了。账面上的利润，可能只是"浮盈"或"新业务摊薄"掩盖了存量利差损的真相。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">潜伏期的特点有三：</strong></p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">第一，账面利润可能还在增长。</strong>因为新业务的CSM（合同服务边际）在持续释放，掩盖了存量业务的利差损。就像一家公司，新业务赚的钱在补旧业务的亏空——账面看总体还盈利，但存量业务的"亏空"在持续扩大。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">第二，投资收益可能还在高位。</strong>因为存量资产都是几年前配置的，当时利率还高。但随着旧资产到期、再投资收益率下降，分子端的"高位"会逐渐被"低位"替代——这个过程通常需要3-5年，正好是保单的平均续期周期。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">第三，监管指标可能还达标。</strong>因为综合覆盖率看5年平均，净覆盖率看3年平均——如果1-2年前收益还高，平均下来还能达标。但<em style="color:#1a2e35;font-style:normal;font-weight:600;">趋势已经在恶化</em>，只是平均数字还没反映出来。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">这就是<strong style="color:#1e7e8c;">利差三/四的价值</strong>——它们不是"底线"，而是"雷达"。覆盖率≥100%告诉你"今天还活着"，利差三持续为负告诉你"新业务在亏着卖，未来会死"。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0;">所以，给从业者的建议是：<em style="color:#1a2e35;font-style:normal;font-weight:600;">不要只看覆盖率是否达标，要看利差三/四的变化趋势。趋势比点位更重要——今天达标但趋势在恶化，比今天不达标但趋势在改善，更危险。</em></p>
+          </td>
+        </tr>
+      </table>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #2ba8bd;border-radius:12px;margin-bottom:20px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:32px 32px;">
+            <p style="font-size:18px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;">主题2：分子分母的「赛跑逻辑」——投资收益和负债成本的长期博弈</p>
+            <p style="font-size:13px;color:#7a95a3;margin:0 0 20px 0;font-weight:500;">用"两个人赛跑"比喻理解利差——分子跑不赢分母，就是慢性失血</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">利差管理，本质上是一场<strong style="color:#1e7e8c;">分子和分母的赛跑</strong>。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">分子（投资收益）和分母（负债成本），就像两个在跑道上跑步的人。保险公司希望分子跑得比分母快——这样利差（分子-分母）就是正的，公司赚钱。但如果分母跑得比分子快——利差就是负的，公司每张保单都在"倒贴"。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">这场赛跑的残酷之处在于：分母一旦起跑，就很难停下来。</strong></p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">负债成本（分母）是"焊死"的——传统险的预定利率，一旦写入合同，就是几十年不变。哪怕市场利率跌到0，你承诺的3%还是要付。这就是"分母刚性"。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">而投资收益（分子）是"浮动的"——市场利率变了，你的投资收益跟着变。债券到期后再投资，收益率可能只有原来的一半。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">所以，这场赛跑的胜负，往往在"产品定价那一刻"就决定了。</strong></p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">如果你在利率高位（比如5%）时卖出了3%预定利率的保单，那么未来几十年，分子大概率跑得赢分母——因为市场利率即使跌，也很难跌到3%以下（或者说，跌到3%以下时，你的存量高息资产还能撑一段时间）。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">但如果你在利率低位（比如3%）时卖出了3%预定利率的保单，那么未来一旦利率继续下行，你再投资的压力会非常大——分母"焊死"在3%，分子可能跌到2%甚至1%。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">这也是为什么<strong style="color:#1e7e8c;">2023-2024年中国监管连续下调定价利率</strong>（从3.5%→3.0%→2.5%）——就是在"比赛开始前"，把分母的预期速度降下来。但存量保单的分母已经定了的，只能靠分子端努力，或者等存量自然到期（那可能要等20-30年）。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0;"><em style="color:#1a2e35;font-style:normal;font-weight:600;">所以，利差管理的核心不在于"今天赚了多少"，而在于"20年前卖的保单，今天的分子还能不能跑赢分母"。这就是保险经营的滞后性——今天的果，是20年前的因。</em></p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 四、案例与数据佐证 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">四、案例与数据佐证</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        <strong style="color:#1e7e8c;">案例一：中国2023-2024年增额终身寿险"炒停售"潮——利差损的潜伏期正在当下</strong><br><br>
+        2023-2024年，中国寿险业经历了一波罕见的"炒停售"行情。监管要求预定利率从3.5%降至3.0%，再到2024年降至2.5%。每次"停售"消息一出，代理人疯狂冲刺保费，消费者抢购"最后一波高利率产品"。<br><br>
+        作为精算师观察到的现象是：保费规模确实上去了，但负债端的成本也被"焊死"了。这些3.0%、2.5%定价的保单，预计在未来几十年持续产生刚性成本。与此同时，资产端面临的是10年期国债收益率跌破2.5%的环境。<strong style="color:#1e7e8c;">分子（投资收益）和分母（负债成本）的赛跑，才刚刚开始。</strong><br><br>
+        与日本不同的是，中国监管的反应更快——预定利率阶梯下降的"软着陆"策略，加上2026年新规的覆盖率硬指标，试图在利差损大规模爆发之前就建立防线。但防线能不能守住，取决于每家公司的执行力度。<br><br>
+        更值得警惕的是：<strong style="color:#1e7e8c;">利差三（增量口径）在2023-2024年可能已经转负</strong>——新增资产的到期收益率（约2.5-3.0%）低于新业务负债最低要求回报率（3.0%的产品）。这意味着"新做的生意"已经在亏着卖——潜伏期已经开始。
+      </p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        <strong style="color:#1e7e8c;">案例二：寿险公司示例的"假性盈利"——账面利润掩盖了利差收窄</strong><br><br>
+        这是行业里观察到的一种典型现象（不点名具体公司）。假设某公司2020-2023年账面净利润每年增长10%，看起来经营得很好。但仔细看数据：净利增长主要来自<strong style="color:#1e7e8c;">新业务CSM释放</strong>（新保单赚的钱在补旧保单的亏空），而非存量资产的投资收益提升。<br><br>
+        同时，该公司的净投资收益覆盖率从2020年的108%下降至2023年的97%——已经跌破100%的红线，只是因为综合覆盖率（含浮盈）还在102%，监管指标还"看起来达标"。<br><br>
+        这就是<strong style="color:#1e7e8c;">潜伏期的具体表现</strong>：账面净利润还在增长，但净覆盖率已经跌破红线，利差三持续为负，存量资产到期后再投资的压力越来越大。一旦新业务增速放缓（代理人离职、市场需求饱和），"新钱补旧账"的游戏就玩不下去了。
+      </p>
+
+      <table style="width:100%;background:#fff8f5;border-left:4px solid #cd7b4a;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#cd7b4a;margin:0 0 8px 0;">⚠ 中国寿险业的成本收益错配现状</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              当前中国寿险业面临的核心压力：<br><br>
+              <strong style="color:#cd7b4a;">分母端：</strong>存量保单保证成本普遍在3%-3.5%（2019年4.025%产品仍有大量存续）。2024年新定价产品已降至2.5%，但存量"重资产"需要20-30年才能自然到期。<br>
+              <strong style="color:#cd7b4a;">分子端：</strong>10年期国债收益率已跌破2.5%，非标3.5%但日益稀缺，权益波动大。<br><br>
+              结果：分子跑不赢分母，利差损如影随形。假设某公司2019年卖了一批4.025%年金险，到2025年10年期国债收益率约2.5%——中间<strong style="color:#cd7b4a;">1.5%的利差亏空</strong>，每张保单每年都在"倒贴"。这批保单要等到2035-2049年才陆续到期——也就是说，这1.5%的亏空要持续10-25年。<br><br>
+              新规的两个覆盖率指标就是针对这个痛点的：综合覆盖率看5年总账（含浮盈浮亏），净覆盖率看3年底线（只看确定性收益）。<strong style="color:#cd7b4a;">两个指标都要求≥100%</strong>——分子必须≥分母，这是生死线。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 五、对比分析 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">五、对比分析</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">综合覆盖率 vs 净覆盖率：一"宽"一"严"，双管齐下</p>
+
+      <table style="width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e0eaee;border-radius:12px;margin-bottom:24px;overflow:hidden;" cellpadding="0" cellspacing="0">
+        <thead>
+          <tr>
+            <th style="background:#1e7e8c;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:left;">维度</th>
+            <th style="background:#2b9c76;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:center;">综合投资收益覆盖率 🟢</th>
+            <th style="background:#cd7b4a;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:center;">净投资收益覆盖率 🔴</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">评价周期</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">5年<br>平滑1年波动，更真实</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">3年<br>更近期，更敏感</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">分子口径</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">综合投资收益<br>含浮盈浮亏，全口径</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">净投资收益<br>仅利息+股息，确定性</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">分母口径</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">负债资金成本<br>保证+非保证，全口径</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">负债保证成本<br>仅刚性承诺，最严格</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">阈值</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">≥100%<br>"5年总账要达标"</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">≥100%<br>"3年底线要活着"</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">性质</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">监管指标（硬门槛）<br>低于100%触发监管措施</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">监管指标（硬门槛）<br>低于100%触发监管措施</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;font-weight:600;">类比</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;text-align:center;background:#f0f7f4;">"家庭5年总收入 ≥ 5年总支出"<br>含年终奖（浮盈）</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;text-align:center;background:#fbf5f1;">"家庭3年工资 ≥ 3年房贷"<br>只看月薪（确定性收益）</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        说人话：综合覆盖率是<strong style="color:#1e7e8c;">"5年总账"</strong>——把浮盈浮亏也算进去，5年平均下来投资赚的钱够不够付全部利息。净覆盖率是<strong style="color:#1e7e8c;">"3年底线"</strong>——只看最稳定的利息股息，够不够付最基本的承诺。<br><br>
+        一个"宽"一个"严"，<strong style="color:#1e7e8c;">双管齐下</strong>：宽口径达标说明5年整体还行，严口径达标说明靠确定性收益就能活着。如果宽口径达标但严口径不达标——说明5年总账还行但3年底线不稳，靠浮盈"凑数"而非确定性收益"打底"，这是<strong style="color:#1e7e8c;">危险的信号</strong>。
+      </p>
+
+      <!-- 六、监管链接 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">六、监管链接</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        2026年新规在成本收益匹配上的核心变化，是从<strong style="color:#1e7e8c;">"评分制"</strong>升级为<strong style="color:#1e7e8c;">"硬指标"</strong>。这个升级有三层含义：<br><br>
+        <strong style="color:#1e7e8c;">第一层：从评分到红线。</strong>旧规把"成本收益匹配"作为量化评估的评分项——评分越高越好，但没有硬性达标线。新规明确两个覆盖率指标应该≥100%——低于红线就要被约谈、整改甚至罚款。<br><br>
+        <strong style="color:#1e7e8c;">第二层：从1年到3-5年。</strong>旧规的评价周期偏短，1年收益有偶然性（某年炒股赚了就"达标"）。新规将综合覆盖率拉到<strong style="color:#1e7e8c;">5年</strong>、净覆盖率拉到<strong style="color:#1e7e8c;">3年</strong>——引导保险公司看长期趋势而非短期侥幸。<strong style="color:#1e7e8c;">周期观</strong>在此首次出场：不看1年得失，看3-5年趋势。<br><br>
+        <strong style="color:#1e7e8c;">第三层：从监管指标到监测指标。</strong>两个覆盖率是<strong style="color:#1e7e8c;">监管指标</strong>（硬门槛），利差三/四是<strong style="color:#1e7e8c;">监测指标</strong>（预警雷达）——没有硬性阈值，但持续收窄就是"底线之上、风险在靠近"的早期信号。这形成了<strong style="color:#1e7e8c;">"底线+雷达"</strong>的双层体系。
+      </p>
+
+      <table style="width:100%;background:#f6fbf9;border-left:4px solid #2b9c76;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#2b9c76;margin:0 0 8px 0;">新规成本收益匹配核心要点</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              <strong style="color:#2b9c76;">监管指标：</strong>综合投资收益覆盖率≥100%（5年宽口径）+ 净投资收益覆盖率≥100%（3年严口径）——低于100%即触发监管措施。<br>
+              <strong style="color:#2b9c76;">监测指标：</strong>利差三、利差四——预警雷达，无硬性阈值但需持续关注。<br>
+              <strong style="color:#2b9c76;">周期观首次出场：</strong>评价周期从1年拉长至3-5年——引导长期经营，防止"1年侥幸达标、4年持续恶化"。<br>
+              <strong style="color:#2b9c76;">口径差异：</strong>综合覆盖率分子含浮盈浮亏、分母含全部成本；净覆盖率分子不含浮盈、分母仅含保证成本——一宽一严，双管齐下。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 七、全局观·周期观提示 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">七、全局观 · 周期观提示</p>
+
+      <table style="width:100%;background:#fefce8;border-left:4px solid #d4a017;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#92400e;margin:0 0 8px 0;">💡 全局观</p>
+            <p style="font-size:14px;color:#78350f;line-height:1.8;margin:0;">
+              成本收益匹配不是孤立的指标——它连接着<strong style="color:#92400e;">久期缺口</strong>和<strong style="color:#92400e;">现金流匹配</strong>。<br><br>
+              久期缺口大的公司（资产久期偏短），在利率下行时面临<strong style="color:#92400e;">"再投资收益下降→覆盖率降低"</strong>的连锁反应：5年期债券到期后只能以更低利率再投资，分子端持续缩水，而分母端的保证成本"焊死"不动——覆盖率逐季恶化。<br><br>
+              成本收益覆盖率也连接着<strong style="color:#92400e;">流动性</strong>。覆盖率低于100%的公司，净资产持续缩水→偿付能力下降→可能被迫卖出资产→流动性压力加剧。三个匹配<strong style="color:#92400e;">任何一端出问题，都会传导到另外两端</strong>。<br><br>
+              <strong style="color:#92400e;">关键联动：</strong>缩小分母（降低预定利率、推分红险）→ 覆盖率改善 → 偿付能力提升 → 流动性缓冲增加。这是全局联动的改善路径。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <table style="width:100%;background:#fefce8;border-left:4px solid #d4a017;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#92400e;margin:0 0 8px 0;">⏳ 周期观</p>
+            <p style="font-size:14px;color:#78350f;line-height:1.8;margin:0;">
+              成本收益覆盖率是<strong style="color:#92400e;">周期观</strong>首次出场的指标——新规把评价周期从1年拉到3-5年，是有深意的。<br><br>
+              1年达标有偶然性：某年炒股赚了一波，覆盖率就"达标"了。但拉到5年看，浮盈可能在后几年全部回吐，综合覆盖率反而恶化。<strong style="color:#92400e;">不看1年得失，看3-5年趋势</strong>——这是新规传递的核心理念。<br><br>
+              分母端的变化也是<strong style="color:#92400e;">慢变量</strong>。存量保单的保证成本是几十年锁定的——2020年卖出的3.5%产品，到2050年还在"吃利差"。分子端的投资收益受市场周期影响，但<strong style="color:#92400e;">分母端的结构性改善</strong>（降低新业务定价利率、推分红险）需要3-5年才能见效。所以成本收益匹配需要<strong style="color:#92400e;">"3-5年一规划，每年一监测"</strong>的长周期节奏。<br><br>
+              <strong style="color:#92400e;">周期观的要点：</strong>覆盖率达标不是"某年碰巧达标"就行，而是"3-5年趋势稳定达标"才算真正安全。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 八、行动清单 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">八、行动清单</p>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 16px 0;">给管理层和从业者的建议</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">管理层：</span>同时监测两个覆盖率——综合覆盖率看5年总账，净覆盖率看3年底线。如果宽口径达标但严口径不达标，说明靠浮盈"凑数"，需要警惕。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">负债端：</span>分母端三层管控——保证成本主动降（建利率梯队）、非保证成本弹性调（分红结算与投资挂钩）、费用成本降本增效（报行合一）。缩小分母是改善覆盖率的"主动权"。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">投资端：</span>分子端三层管理——净投资收益（利息股息）覆盖保证成本（底线）、综合投资收益覆盖资金成本（目标）、资本利得只做锦上添花（不依赖）。不要指望靠炒股去够覆盖率。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">ALM部门：</span>关注利差三/四的变化趋势——覆盖率达标不代表安全。利差持续收窄就是"底线之上、风险在靠近"的信号，需要在利差归零之前主动调整。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;"><span style="font-weight:700;color:#1e7e8c;">投资者：</span>看年报时关注两个覆盖率和利差三/四——综合覆盖率低于100%说明5年总账亏，净覆盖率低于100%说明靠确定性收益活不了。利差持续收窄说明安全边际在缩小。</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Next Preview -->
+      <table style="width:100%;background:#f0f7f9;border-left:4px solid #2ba8bd;border-radius:12px;margin:32px 0 0 0;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#1e7e8c;margin:0 0 8px 0;">下一篇预告 → 用中·现金：现金流匹配与流动性管理</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              时间对齐了，收益对上了，但<strong style="color:#1e7e8c;">账上可能没钱</strong>——到期该赔的时候，现金正好不够。<br><br>
+              下一篇将拆解<strong style="color:#1e7e8c;">现金流匹配</strong>——ALM三匹配的最后一个维度。压力情景下流动性覆盖率是新规第四大硬指标，应对集中退保和极端市场是ALM的"最后一道防线"。新规细化了压力测试——资产端、负债端、宏观经济多重风险因素，轻度/中度/严重三个层级。三匹配全部拆解完毕后，接下来将进入<strong style="color:#1e7e8c;">变局篇</strong>——低利率时代与2026新规的冲击波。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+</div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
