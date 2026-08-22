@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>序章 保险公司绕不开的那架天平 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="../modules/01-foundations.html">入门认知</a>
+      <a href="../modules/02-framework.html">理论框架</a>
+      <a href="../modules/03-regulation.html">监管体系</a>
+      <a href="../modules/04-calculations.html">计算案例</a>
+      <a href="../modules/05-practice.html">实战应用</a>
+      <a href="../modules/06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">序章 · ALM系列</div>
+  <h1>保险公司绕不开的那架天平</h1>
+  <p>执两用中 · ALM系列 · 精算师手记</p>
+</div>
+
+<div class="crumb"><a href="../index.html">首页</a><span>›</span><a href="../modules/06-resources.html">术语资源</a><span>›</span>序章 保险公司绕不开的那架天平</div>
+<div style="max-width:860px;margin:14px auto 0;padding:12px 18px;background:#fefce8;border:1px solid #d4a017;border-left:4px solid #d4a017;border-radius:10px;font-size:13px;color:#92400e;line-height:1.7;">📌 <strong>版本提示：</strong>本文撰写于正式版公布前，文中关于"4硬门槛"、施行时间等表述基于征求意见稿时期。正式版《保险公司资产负债管理办法》已于2026年8月20日公布、2027年1月1日施行（人身险监管指标改为利率风险对冲率50%-150%等），不一致处以正式版为准，详见<a href="../modules/regulation-final.html" style="color:#1e7e8c;font-weight:700;">正式版知识库</a>。</div>
+
+<div class="container">
+<div style="max-width:860px;margin:0 auto;background:#fff;border:1px solid #e0eaee;border-radius:16px;padding:36px 32px;">
+<!-- Core Argument -->
+<table style="max-width:860px;margin:16px auto;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #1e7e8c;border-radius:12px;" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="padding:20px 28px;font-size:15px;color:#4a6270;line-height:1.8;">
+      <strong style="color:#1e7e8c;">写在前面：</strong>资产负债管理不是精算师的专利，而是每一家保险公司的生命线。这个系列用"执两用中"的古老智慧，拆解现代保险业最复杂的管理难题——资产端与负债端的动态平衡。十篇文章，从哲学到工具，从宏观到微观，试图为行业留下一套"看得懂、用得上"的ALM认知框架。
+    </td>
+  </tr>
+</table>
+
+<!-- Main Content -->
+<table style="max-width:900px;margin:0 auto;padding:0 24px;" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="padding:48px 0 80px;">
+
+      <!-- 一、为什么写这个系列 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">一、为什么写这个系列</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        2025年12月19日，国家金融监督管理总局发布<strong style="color:#1e7e8c;">《保险公司资产负债管理办法（征求意见稿）》</strong>，计划于2026年7月1日起正式施行。这份文件标志着中国保险业资产负债管理监管从"暂行规定"正式迈入"全面规管"的新阶段——四大硬指标、七项监测雷达、独立ALM部门、重大产品董事会审批，每一条规定都直指行业沉疴。<br><br>
+        但作为一个精算师，在行业里待了这么多年，观察到一个反复出现的现象：<strong style="color:#1e7e8c;">资产端和负债端，好像永远活在两个世界里。</strong>投资部门看的是行情终端、债券收益率曲线、权益仓位；精算部门看的是生命表、疾病发生率、预定利率假设。两个部门唯一的交集，可能就是每季度一次的ALM联席会议——而那往往变成"各念各的PPT，各说各的结论"。<br><br>
+        这种"两端分离"不是个别现象，而是行业的结构性问题。当利率持续下行、负债成本刚性高企，两端之间的缝隙就会变成深渊。日本寿险业90年代的利差损惨剧、英国养老金2022年的LDI危机，都是"两端各说各话"最终酿成的系统性风险。<br><br>
+        市面上关于ALM的材料，要么太学术——满篇公式模型，从业者看不进去；要么太肤浅——只讲概念不讲逻辑，读完还是不知道怎么做。这个系列试图在两者之间找到一条路：<strong style="color:#1e7e8c;">用精算师的专业视角，说人能听懂的话。</strong>
+      </p>
+
+      <table style="width:100%;background:#fff8f5;border-left:4px solid #cd7b4a;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#cd7b4a;margin:0 0 8px 0;">⚠ 行业的认知鸿沟</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              投资端的人觉得精算端"太保守、不懂市场"；精算端的人觉得投资端"太激进、不懂负债"。两边都有道理，但没有人站在中间看两端匹配。2026年新规要求设立独立ALM部门，正是从制度层面纠正这个结构性缺陷——不是多一个部门多一份工资，而是需要一个不受投资部和产品部干预的"第三方视角"。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 二、什么是"执两用中" -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">二、什么是"执两用中"——从《中庸》到资产负债表</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">一句两千多年前的古话，如何照亮现代保险业最复杂的管理难题</p>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">"执两用中"的ALM映射</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">出处：</span>"执其两端，用其中于民"——《中庸》第六章。意思是把握事物的两端，用中道来治理
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">为什么选这句话：</span>保险公司的一切经营风险，归根结底都是"两端失衡"的风险。把握两端、用好中道，正是ALM的核心哲学
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">逐字拆解：</span><br>
+                  <strong style="color:#1e7e8c;">"执"</strong>——主动管理，不是被动应对。两端不是"放着就好"，而是要"执"住，时刻把握<br>
+                  <strong style="color:#1e7e8c;">"两"</strong>——资产端（钱投到哪）和负债端（钱欠了谁）。这是资产负债表上的两端<br>
+                  <strong style="color:#1e7e8c;">"用"</strong>——动态调整，不是一成不变。"用"是动词，意味着持续地运用和调整<br>
+                  <strong style="color:#1e7e8c;">"中"</strong>——资本端（安全垫够不够），是两端平衡的支点。也是"中道"——不走极端
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：资产端是赚钱的，负债端是花钱的，资本端是兜底的——三者的动态平衡，就是"执两用中"
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #2ba8bd;border-radius:12px;margin-bottom:20px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:32px 32px;">
+            <p style="font-size:18px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;">道→一→二→三→万：五层递进的认知框架</p>
+            <p style="font-size:13px;color:#7a95a3;margin:0 0 20px 0;font-weight:500;">从哲学到工具，从宏观到微观——这个系列不是十篇孤立的文章，而是一条递进式的认知路径</p>
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">道——平衡的哲学。</strong>ALM的本质不是算术，而是在不确定性中寻找平衡的判断力。"执两用中"四个字，就是这个"道"。</p>
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">一——一张资产负债表。</strong>保险公司有四张表，但ALM的核心战场只有一张——资产负债表。这是唯一一张同时能看到资产端和负债端的报表，是"一"的起点。</p>
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">二——资产端与负债端。</strong>一张表上有两端。资产端管"赚钱能力"，负债端管"承诺义务"，两端天生分离，但应该动态平衡。</p>
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">三——三匹配。</strong>两端如何平衡？靠三个维度的匹配：期限匹配（时间对齐）、成本收益匹配（算得过账）、现金流匹配（钱够周转）。这是ALM的技术骨架。</p>
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0;"><strong style="color:#1e7e8c;">万——万千策略。</strong>三匹配是原则，但在不同环境下——低利率时代、新规冲击、存量包袱——需要万千种策略来落地。瘦身、守底、双向奔赴、量化工具、制度体系，都是"万"的具体演绎。</p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 三、十篇文章，五层境界 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">三、十篇文章，五层境界</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">每一篇解决一个核心问题，十篇合起来构成完整的ALM认知体系</p>
+
+      <table style="width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e0eaee;border-radius:12px;margin-bottom:24px;overflow:hidden;" cellpadding="0" cellspacing="0">
+        <thead>
+          <tr>
+            <th style="background:#1e7e8c;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:left;">篇次</th>
+            <th style="background:#1e7e8c;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:left;">标题</th>
+            <th style="background:#1e7e8c;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:left;">层级</th>
+            <th style="background:#1e7e8c;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:left;">解决的核心问题</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第1篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">执两：从"三端四表"到"一表两端"</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">道·一·二</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">保险公司到底在管什么？为什么应该两端平衡？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第2篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">用中·时间：期限匹配与久期管理</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">三匹配①</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">资产和负债的时间对不上怎么办？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第3篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">用中·利率：成本收益匹配与利差管理</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">三匹配②</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">投资收益覆盖不了负债成本怎么办？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第4篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">用中·现金：现金流匹配与流动性管理</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">三匹配③</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">该用钱的时候拿不出来怎么办？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第5篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">变局：低利率时代与2026新规</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">万·环境</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">外部环境巨变，ALM的游戏规则变了什么？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第6篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">瘦身：负债端如何主动降成本</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">万·负债端</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">负债端太贵，怎么主动减负？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第7篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">守底：资产端如何构建防御体系</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">万·资产端</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">资产端怎么配，才能守得住底线？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第8篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">双向：从"资产追负债"到"双向奔赴"</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">万·协同</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">两端各说各话，怎么真正协同？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">第9篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">利器：ALM量化工具与系统建设</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;border-bottom:1px solid #e8f0f3;text-align:center;font-weight:600;">万·工具</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;">用什么工具把ALM从理念变成操作？</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;font-weight:600;">第10篇</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;">筑基：ALM制度体系与文化建设</td>
+            <td style="font-size:14px;padding:10px 16px;color:#1e7e8c;text-align:center;font-weight:600;">万·根基</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;">制度和工具都有了，文化和人跟得上吗？</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table style="width:100%;background:#f6fbf9;border-left:4px solid #2b9c76;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#2b9c76;margin:0 0 8px 0;">阅读建议</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              <strong style="color:#2b9c76;">如果你是管理层</strong>——建议从第1篇顺序读到第10篇，建立完整的ALM全局视野。<br>
+              <strong style="color:#2b9c76;">如果你是精算师</strong>——重点关注第2-4篇（三匹配技术）和第9篇（量化工具），其他篇章快速浏览即可。<br>
+              <strong style="color:#2b9c76;">如果你是投资端从业者</strong>——建议重点读第1篇（理解负债端逻辑）、第6篇（理解负债端成本压力）、第8篇（理解双向协同）。<br>
+              <strong style="color:#2b9c76;">如果你是投资者或分析师</strong>——建议重点读第1篇（三端四表框架）、第5篇（新规影响）、第7篇（资产端防御），学会用ALM视角看保险公司年报。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 四、谁应该读这个系列 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">四、谁应该读这个系列</p>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 16px 0;">六类读者，各有收获</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">保险公司管理层：</span>建立"三端四表"全局视野，理解为什么ALM不是某个部门的附属职能，而是公司级核心战略</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">精算师和产品团队：</span>跳出单产品视角，理解负债端决策如何通过资产负债表传导到资产端和资本端</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">投资和资管团队：</span>理解负债端的"语言"和"逻辑"，知道资产配置的约束条件从何而来</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">监管机构人员：</span>从从业者视角理解新规落地的难点和痛点，为政策执行提供参考</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">投资者和分析师：</span>获得一套用ALM视角分析保险公司年报的"照妖镜"——不只是看保费增长，更看天平稳不稳</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;"><span style="font-weight:700;color:#1e7e8c;">对保险业感兴趣的任何人：</span>如果你想知道保险公司收了你的保费后，钱到底去哪了、还赔得起吗——这个系列会给你答案</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 五、写在出发之前 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">五、写在出发之前</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        这不是教科书，是一个精算师的行业观察。会有案例、有数据、有观点，也会有争议。<br><br>
+        每篇文章的结构大致相同：先用"五件套"拆解核心概念（是什么、为什么重要、常见误区、怎么算、大白话），再深入两个重点主题做"deep-dive"，然后用真实案例佐证，接着做寿险与财险的对比分析，链接监管要求，最后给出"全局观·周期观"提示和行动清单。<br><br>
+        但作为一个精算师，我想告诉你：<strong style="color:#1e7e8c;">ALM的核心不是算术，而是判断力。</strong>公式和指标只是工具，真正的难题在于：在不确定性中，在两端的拉扯中，在短期压力和长期风险之间，做出"执两用中"的判断。<br><br>
+        这种判断力，不是读十篇文章就能获得的。但如果这十篇文章能帮你建立一个认知框架——让你在下次面对资产负债表的"两端"时，知道该看什么、该问什么、该想什么——那这个系列的目的就达到了。<br><br>
+        <em style="color:#1a2e35;font-style:normal;font-weight:600;">好了，天平已经摆好。让我们从第1篇开始——执两。</em>
+      </p>
+
+      <table style="width:100%;background:#fefce8;border-left:4px solid #d4a017;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#92400e;margin:0 0 8px 0;">💡 全局观：为什么是"执两用中"而不是"两端平衡"</p>
+            <p style="font-size:14px;color:#78350f;line-height:1.8;margin:0;">
+              "两端平衡"只描述了目标，"执两用中"还包含了方法和哲学。"执"强调主动管理，"用"强调动态调整，"中"既是资本端的支点，也是不走极端的中道智慧。四个字，道出了ALM的全部精髓——把握两端，用好中道，动态平衡。这不是牵强附会，而是中国古老智慧对现代管理问题的精准回应。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Next Preview -->
+      <table style="width:100%;background:#f0f7f9;border-left:4px solid #2ba8bd;border-radius:12px;margin:32px 0 0 0;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#1e7e8c;margin:0 0 8px 0;">下一篇预告 → 第1篇·执两：从"三端四表"到"一表两端"</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              保险公司有三个引擎、四个仪表盘，但ALM的核心战场在资产负债表上的两端平衡。第1篇将回答最基本的问题：保险公司到底在管什么？资产端、负债端、资本端各扮演什么角色？为什么寿险和财险的天平结构截然不同？<br><br>
+              <strong style="color:#1e7e8c;">道·一·二</strong>——一切的起点，从这架天平开始。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+</div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
