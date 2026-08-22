@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第2篇 用中·时间：期限匹配与久期管理 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="../modules/01-foundations.html">入门认知</a>
+      <a href="../modules/02-framework.html">理论框架</a>
+      <a href="../modules/03-regulation.html">监管体系</a>
+      <a href="../modules/04-calculations.html">计算案例</a>
+      <a href="../modules/05-practice.html">实战应用</a>
+      <a href="../modules/06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">第2篇 · ALM系列</div>
+  <h1>用中·时间：期限匹配与久期管理</h1>
+  <p>执两用中 · ALM系列 · 精算师手记</p>
+</div>
+
+<div class="crumb"><a href="../index.html">首页</a><span>›</span><a href="../modules/06-resources.html">术语资源</a><span>›</span>第2篇 用中·时间：期限匹配与久期管理</div>
+
+<div class="container">
+<div style="max-width:860px;margin:0 auto;background:#fff;border:1px solid #e0eaee;border-radius:16px;padding:36px 32px;">
+<!-- Core Argument -->
+<table style="max-width:860px;margin:16px auto;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #1e7e8c;border-radius:12px;" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="padding:20px 28px;font-size:15px;color:#4a6270;line-height:1.8;">
+      <strong style="color:#1e7e8c;">核心论点：</strong>久期是资产和负债"时间长度"的度量尺。资产端5年到期、负债端20年才要赔——这种时间错配，是ALM的第一大风险。2026年新规将有效久期缺口设为四大硬指标之首，应该控制在±5年以内。但久期管理不是一成不变的：从静态久期到动态久期再到随机久期，管理精度持续进化。期限匹配的核心原则很简单——长钱长配，短钱短配。
+    </td>
+  </tr>
+</table>
+
+<!-- Main Content -->
+<table style="max-width:900px;margin:0 auto;padding:0 24px;" cellpadding="0" cellspacing="0">
+  <tr>
+    <td style="padding:48px 0 80px;">
+
+      <!-- 一、引言 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">一、引言</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        上篇建立了"一表两端"的认知框架——资产负债表是一架天平，左端是资产（钱投到哪），右端是负债（钱欠了谁），中间的支点是资本（安全垫）。<br><br>
+        但天平上的砝码不只是"重量"（金额），还有<strong style="color:#1e7e8c;">"时长"（期限）</strong>。<br><br>
+        想象这样一个场景：你存了一笔钱给孩子上大学，孩子18年后才用，但你把钱存了5年定期。5年后钱到期了，你得重新存，可那时候利率可能已经跌了。这就是<strong style="color:#1e7e8c;">期限错配</strong>——你需要钱的时间，和你有钱的时间，对不上。<br><br>
+        保险公司面临的，正是这种时间错配的放大版。寿险保单可能要管20年、30年甚至终身，但国内最长的国债也就30年，很多资产5年、10年就到期了。负债端"等了20年才要赔"，资产端"5年就到期了"——中间15年的时间差，就是久期缺口。<br><br>
+        本篇要回答的核心问题：<em style="color:#1a2e35;font-style:normal;font-weight:600;">什么是久期？久期缺口怎么算？为什么新规要把它管在±5年以内？久期管理从静态到动态再到随机，是怎么进化的？</em>
+      </p>
+
+      <!-- 二、核心概念拆解 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">二、核心概念拆解</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">五个核心概念，根据各自特点灵活选配解读模块——不是每个概念都需要"怎么算"，但每个都要让你看懂</p>
+
+      <!-- 概念1：久期 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念1：久期（Duration）——时间加权平均的"尺子"</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>久期是资产或负债现金流回本时间的加权平均。它不是简单的"到期时间"，而是考虑了每一笔现金流的时间和价值权重
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>久期 = Σ(每笔现金流的时间 × 该笔现金流现值 ÷ 总现值)。麦考利久期是基础版本，修正久期=麦考利久期÷(1+收益率)，衡量利率变动1%时价格变动多少
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">常见误区：</span>很多人以为久期就是"债券的到期时间"。其实久期通常比到期时间短——因为中间有利息提前回来，相当于"平均回本时间"被拉前了。一个5年期债券，如果票面利率较高，久期可能只有4年左右
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：久期就是"平均多久能把钱收回来"。一个5年期债券，利息每年付一点，本金最后还，久期大约4.5年——比到期时间短，因为中间有利息提前回来了
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念2：有效久期缺口 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念2：有效久期缺口——新规四大硬指标之首</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>有效久期缺口衡量资产和负债对利率变化的敏感度差异。它考虑了含权因素（如退保期权）、分红和万能结算利率的可调节性，比修正久期缺口更精准
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>规模调整后有效久期缺口 = (资产有效久期×资产现值 + 负债流入有效久期×负债流入现值 + 衍生品对冲) ÷ 负债流出现值 − 负债流出有效久期
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">为什么重要：</span>这是新规首次设立的硬指标（±5年红线），直接关系到公司在利率大幅波动时的净资产安全性。比修正久期缺口更贴近经济实质——尤其是对有大量分红、万能产品的公司
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：有效久期缺口就是"利率变动时，资产和负债谁更敏感的差距"。缺口为正，利率上行时资产跌得更多；缺口为负，利率下行时负债涨得更多。新规要求控制在±5年以内
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念3：修正久期缺口 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念3：修正久期缺口——监测指标，久期管理的"入门版"</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>修正久期缺口是有效久期缺口的简化版，衡量利率曲线平行移动情景下资产与负债的价值变动率差异
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">常见误区：</span>很多人以为修正久期缺口"不够好所以用有效久期替代"。其实修正久期缺口仍然有价值——它计算简单、频率可以更高（月度甚至周度），适合作为日常监测的"快速温度计"
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">实战应用：</span>很多公司采用"双轨制"——用修正久期缺口做日常监测（频率高、成本低），用有效久期缺口做季度/年度监管报告（精度高、合规用）。两者互补，而非替代关系
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>修正久期缺口 = 资产修正久期 × (资产市值/负债现值) - 负债修正久期。示例：某公司资产修正久期4.5年，负债修正久期8.0年，资产/负债比=1.05，则缺口 = 4.5×1.05 - 8.0 = -3.275年。负值表示资产久期短于负债久期，利率下降时负债增值快于资产，存在再投资风险。
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：修正久期缺口是"简易版尺子"——只量直线距离，不考虑弯路。对财险够用，对寿险不够精准，所以新规把监管指标从修正久期缺口升级为有效久期缺口
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念4：基点价值变动率 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念4：基点价值变动率（DV01）——更精细的利率敏感度</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>基点价值变动率衡量利率变动1个基点（0.01%）时，资产或负债金额的变化量。DV01是久期的"金额版"——久期说"变动百分比"，DV01说"变动多少钱"
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">为什么重要：</span>久期告诉你"敏感度百分比"，DV01告诉你"具体金额"——对管理层来说，后者更直观。而且DV01可以按不同期限段分别计算，看到利率风险在哪个时间段最集中
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">实战应用：</span>RatioDV01是新规监测指标——它把DV01除以资本，看利率变动1bp对资本的影响。如果RatioDV01过高，说明公司资本对利率变动非常敏感，需要警惕
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">怎么算：</span>DV01 = -修正久期 × 债券市值 × 0.01%。示例：某债券组合修正久期6.0年，市值100亿元，则DV01 = -6.0 × 100亿 × 0.01% = -600万元。含义：利率每上升1个基点(0.01%)，组合市值下跌约600万元。
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：DV01就是"利率动1个bp，组合亏/赚多少钱"。久期告诉你"敏感度百分比"，DV01告诉你"具体金额"——对管理层来说，后者更直观
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 概念5：静态→动态→随机 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-top:3px solid #1e7e8c;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 14px 0;">概念5：从静态→动态→随机——久期管理的精度进化</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="8">
+              <tr>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">是什么：</span>静态久期假设现金流不变，计算一次就好；动态久期考虑未来新业务和资产再投资，每期滚动更新；随机久期用随机模拟（如利率路径生成）捕捉未来不确定性
+                </td>
+                <td style="width:50%;padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;vertical-align:top;">
+                  <span style="font-weight:700;color:#1a2e35;">历史演变：</span>2010年前，国内保险公司大多只做静态久期——基于当前资产负债结构一次性计算。2015-2020年，头部公司逐步建立动态模型——加入新业务预测和再投资假设。2020年后，部分领先公司开始探索随机久期——用蒙特卡洛模拟生成多条利率路径
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#f7fafb;border-radius:8px;font-size:13.5px;color:#4a6270;line-height:1.6;">
+                  <span style="font-weight:700;color:#1a2e35;">实战应用：</span>中小公司可以从静态起步，逐步向动态过渡；有能力的头部公司应向随机久期演进——新规鼓励"匹配管理方法持续完善"，系统能力也是评估项。但切记：模型越复杂，假设越多，关键不在于工具多高级，而在于假设是否合理
+                </td>
+              </tr>
+              <tr>
+                <td colspan="2" style="padding:10px 14px;background:#fefce8;border:1px solid #d4a017;border-radius:8px;font-size:14px;color:#92400e;font-weight:600;line-height:1.6;">
+                  🧠 大白话：静态久期是"拍一张照片"——只看今天。动态久期是"拍一部短片"——看未来几年。随机久期是"拍一部多结局电影"——模拟各种可能，让你对极端情况有预案
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 久期缺口三种状态 -->
+      <table style="width:100%;background:#f6fbf9;border-left:4px solid #2b9c76;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#2b9c76;margin:0 0 8px 0;">久期缺口的三种状态</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              <strong style="color:#2b9c76;">正缺口（资产久期 > 负债久期）：</strong>利率上行时资产跌得比负债多 → 净资产缩水。利率下行时资产涨得比负债多 → 净资产膨胀。适合利率下行环境。<br><br>
+              <strong style="color:#2b9c76;">负缺口（资产久期 < 负债久期）：</strong>利率上行时负债跌得比资产多 → 净资产膨胀。利率下行时负债涨得比资产多 → 净资产缩水。适合利率上行环境。中国寿险业目前典型状态是负缺口（资产端久期偏短）。<br><br>
+              <strong style="color:#2b9c76;">零缺口（资产久期 ≈ 负债久期）：</strong>利率变动时资产和负债大致同步变动 → 净资产相对稳定。这是久期免疫策略的目标状态，也是新规±5年红线的逻辑起点。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 三、重点主题1：时间杠杆 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">三、重点主题 · 时间杠杆与认知升级</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">在案例之前，先讲两个关键视角——它们决定了你对久期管理的理解深度</p>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #2ba8bd;border-radius:12px;margin-bottom:20px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:32px 32px;">
+            <p style="font-size:18px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;">主题1：「时间杠杆」——久期缺口为什么是放大器？</p>
+            <p style="font-size:13px;color:#7a95a3;margin:0 0 20px 0;font-weight:500;">用"弹簧"比喻理解久期缺口的放大效应——缺口越大，利率变动的冲击越强</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">作为一个精算师，经常被问到一个问题：<strong style="color:#1e7e8c;">"久期缺口1年和10年，到底差在哪？不都是利率变动吗？"</strong></p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">差在<strong style="color:#1e7e8c;">放大效应</strong>。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">打个比方。久期缺口就像一根<strong style="color:#1e7e8c;">弹簧</strong>——弹簧越长，两头（资产和负债）的距离越远，利率变动时"弹跳"的幅度就越大。缺口1年，相当于弹簧短，利率变动±1%时，资产和负债的价值变动相差约1%；缺口10年，相当于弹簧长，利率变动±1%时，价值变动相差约10%。<strong style="color:#1e7e8c;">10倍的放大效应。</strong></p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">这就是为什么新规要把有效久期缺口管在±5年以内——不是拍脑袋定的数字，而是经过测算：<strong style="color:#1e7e8c;">缺口超过5年，利率变动2%时，净资产波动可能超过10%</strong>，已经进入"可能引发资本充足率预警"的区间了。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">更关键的是：<strong style="color:#1e7e8c;">时间杠杆是双向的</strong>。正缺口在利率下行时是"顺风"，负缺口在利率上行时是"顺风"。但问题来了——你敢一直赌"顺风"吗？日本寿险公司当年就是赌了"利率不会一直下行"，结果一赌就是30年。弹簧越拉越长，最终断裂。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0;">所以，<em style="color:#1a2e35;font-style:normal;font-weight:600;">久期管理的本质不是"消除缺口"（那几乎不可能），而是"把弹簧控制在合理长度内"——让利率变动的冲击在你的资本能够承受的范围内</em>。±5年，就是"合理长度"的底线。</p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 重点主题2：会计匹配到经济匹配 -->
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-left:4px solid #2ba8bd;border-radius:12px;margin-bottom:20px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:32px 32px;">
+            <p style="font-size:18px;font-weight:800;color:#1a2e35;margin:0 0 8px 0;">主题2：从"会计匹配"到"经济匹配"——新准则下的认知升级</p>
+            <p style="font-size:13px;color:#7a95a3;margin:0 0 20px 0;font-weight:500;">旧规看账面数字，新规要求看经济实质——这是久期管理理念的一次跃迁</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">在入行头几年，久期管理其实很简单——看财报上的数字，资产端债券有多少年到期，负债端准备金对应多少年，两个数字一减，得出一个"缺口"。这叫<strong style="color:#1e7e8c;">"会计匹配"</strong>——看的是账面数字，不是经济实质。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;">但新准则（IFRS 9 / IFRS 17）的实施，彻底改变了这个游戏。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">第一层变化：资产端不再只有"摊余成本"。</strong>IFRS 9下，债券可以被分类为"摊余成本""FVOCI""FVTPL"三类，不同分类下，利率变动对账面价值的影响完全不同。会计上的"到期时间"和经济上的"利率敏感度"开始分化。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">第二层变化：负债端不再只有"锁定数字"。</strong>IFRS 17下，保险合同负债包含"合理估计负债+风险边际+CSM"，而且分红险、万能险的CSM释放节奏和利率变动挂钩。负债的"久期"不再是一个固定数字，而是随利率、分红政策、退保行为动态变化的。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0 0 14px 0;"><strong style="color:#1e7e8c;">第三层变化：有效久期缺口应运而生。</strong>它不再用会计上的数字，而是用"经济敏感度"来衡量——考虑含权因素（退保期权怎么动？分红结算利率怎么调？），考虑衍生工具对冲（利率互换、国债期货算不算？）。这是从"会计匹配"到"经济匹配"的跃迁。</p>
+
+            <p style="font-size:15px;color:#4a6270;line-height:2;margin:0;">这也是为什么<strong style="color:#1e7e8c;">修正久期缺口被降为监测指标，有效久期缺口升级为监管硬指标</strong>——监管层希望保险公司看的是"经济实质"，而不是"账面数字"。作为精算师，深刻体会到：<em style="color:#1a2e35;font-style:normal;font-weight:600;">新旧准则的切换，不只是会计科目变了，更是思维方式变了——从"账上写的数字是什么"，转向"在经济实质上面临什么风险"</em>。</p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 四、案例与数据佐证 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">四、案例与数据佐证</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        <strong style="color:#1e7e8c;">案例一：英国2022年养老金LDI危机——久期错配的"急性爆发"</strong><br><br>
+        2022年9月，英国特拉斯政府宣布大规模减税计划，英国国债收益率在几天内飙升超过100bp。所有人都没想到，最先倒下的不是银行，而是<strong style="color:#1e7e8c;">英国养老金</strong>。<br><br>
+        英国养老金普遍采用"负债驱动投资（LDI）"策略——用衍生品（利率互换）来匹配养老金负债的久期（通常20-30年）。当利率飙升时，衍生品保证金要求急剧增加，养老金被迫抛售资产筹集现金，引发"抛售→资产价格下跌→更多保证金→更多抛售"的<strong style="color:#1e7e8c;">死亡螺旋</strong>。英国央行不得不紧急介入，宣布无限量购债。<br><br>
+        这个案例的警示在于：<strong style="color:#1e7e8c;">久期匹配工具本身（衍生品）在极端市场下可能成为流动性风险的源头</strong>。LDI策略在纸面上完美匹配了久期，但忽略了"利率急剧变动时的保证金压力"。久期管理不能只看"缺口数字"，还要看"极端情景下的次生风险"。
+      </p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        <strong style="color:#1e7e8c;">案例二：中国2017年前海人寿"万能险+激进投资"模式——久期错配的中国版警示</strong><br><br>
+        2015-2017年，前海人寿凭借"万能险+激进权益投资"模式迅速扩张——万能险产品期限短（3-5年），但投资端大量配置上市公司股权（长期资产），形成了严重的<strong style="color:#1e7e8c;">短钱长投</strong>。当监管叫停万能险高结算利率后，新增保费骤降，到期给付压力陡增，流动性危机一触即发。<br><br>
+        这就是中国版的久期错配——不是"资产久期太长"，而是<strong style="color:#1e7e8c;">"负债久期太短、资产久期太长"的正缺口</strong>，叠加流动性压力。最终，前海人寿被监管接管，成为行业标志性事件。<br><br>
+        与作为一个精算师的观察相吻合：<strong style="color:#1e7e8c;">中国寿险业的久期错配，往往不是"资产太长久期不够"，而是"负债太短资产太长"——短钱长投的诱惑，是久期管理的大敌</strong>。
+      </p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        但当下，大部分公司面临的困境恰恰相反——资产久期又小于负债久期。寿险负债久期普遍在15-20年以上，而资产端能配置的长久期债券、非标资产有限，大量资金仍沉淀在5年以内的中短期品种中。缺乏长久期资产配置能力，意味着利率下行周期中，资产端再投资收益率持续走低，而负债端成本刚性难降，利差收窄的压力会持续累积。
+      </p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        <strong style="color:#1e7e8c;">案例三：美国AIG 2008年信用违约互换危机——久期管理失效的连锁反应</strong><br><br>
+        2008年金融危机前，AIG通过子公司AIG FP大量出售信用违约互换（CDS），本质上是给次贷相关资产"提供保险"。这些CDS的久期与 underlying 债券的久期匹配——账面上看，"时间是对的"。<br><br>
+        但危机爆发时，交易对手要求AIG追加抵押品（margin call），而AIG手头的流动性资产不足以应对。账面上的"久期匹配"，在流动性危机面前毫无意义。<strong style="color:#1e7e8c;">时间对齐了，但现金流没对齐——这是久期管理不能替代现金流管理的核心原因</strong>。
+      </p>
+
+      <table style="width:100%;background:#fff8f5;border-left:4px solid #cd7b4a;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#cd7b4a;margin:0 0 8px 0;">⚠ 中国寿险业的久期缺口现状</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              根据中金研究，2023年中国寿险业行业平均久期缺口约为<strong style="color:#cd7b4a;">6年</strong>——已经超出新规±5年的红线。这意味着如果利率下行1%，负债端价值的增长将比资产端多出约6%的规模效应，净资产面临显著缩水风险。<br><br>
+              上市头部公司压力相对较小：中国平安有效久期缺口约<strong style="color:#cd7b4a;">1.5年</strong>，中国太保约<strong style="color:#cd7b4a;">3-4年</strong>，基本达标。但中小公司缺口可能更大，且缺乏长久期资产配置能力——国内超长期国债供给不足，是整个行业面临的客观约束。<br><br>
+              更严峻的是：中国90年代也曾经历过利差损——保险公司卖出了8%-10%预定利率的保单，后来利率一路跌到2%。高盛2003年估计，国寿、平安、太保三大寿险公司的潜在利差损约<strong style="color:#cd7b4a;">320-760亿元</strong>，花了十几年才消化。那个时代的产品，负债久期长达20-30年，而资产端大量配置了短期高收益产品——久期错配的种子，在那时就已经埋下了。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 五、对比分析 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">五、对比分析</p>
+      <p style="font-size:14px;color:#7a95a3;margin:0 0 24px 0;padding-left:20px;">正缺口 vs 负缺口：不同利率环境下的命运</p>
+
+      <table style="width:100%;border-collapse:separate;border-spacing:0;border:1px solid #e0eaee;border-radius:12px;margin-bottom:24px;overflow:hidden;" cellpadding="0" cellspacing="0">
+        <thead>
+          <tr>
+            <th style="background:#1e7e8c;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:left;">情景</th>
+            <th style="background:#2b9c76;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:center;">正缺口（资产久期 > 负债久期） 🟢</th>
+            <th style="background:#cd7b4a;color:#ffffff;font-size:13px;font-weight:700;padding:12px 16px;text-align:center;">负缺口（资产久期 < 负债久期） 🔴</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">利率上行</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">资产跌幅 > 负债跌幅<br>净资产缩水 ⚠️</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">负债跌幅 > 资产跌幅<br>净资产膨胀 ✅</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">利率下行</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">资产涨幅 > 负债涨幅<br>净资产膨胀 ✅</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">负债涨幅 > 资产涨幅<br>净资产缩水 ⚠️</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">当前中国环境</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">少数公司（如平安）<br>缺口约1.5年</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">行业主流状态<br>行业平均缺口约6年</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">风险特征</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">利率上行时亏<br>但可提前增配短久期资产</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">利率下行时亏<br>且难以找到足够长久期资产对冲</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;border-bottom:1px solid #e8f0f3;font-weight:600;">应对难度</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#f0f7f4;">相对容易<br>缩短资产久期即可</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;border-bottom:1px solid #e8f0f3;text-align:center;background:#fbf5f1;">非常困难<br>拉长资产久期受限于国内长债供给</td>
+          </tr>
+          <tr>
+            <td style="font-size:14px;padding:10px 16px;color:#1a2e35;font-weight:600;">类比</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;text-align:center;background:#f0f7f4;">"穿厚衣等降温"<br>赌利率还会降</td>
+            <td style="font-size:14px;padding:10px 16px;color:#4a6270;text-align:center;background:#fbf5f1;">"穿薄衣等升温"<br>赌利率会回升，但利率长期下行时会很冷</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        说人话：中国寿险业目前是<strong style="color:#1e7e8c;">"穿薄衣等升温"</strong>的状态——资产端久期偏短（薄衣），赌利率会回升。但过去几年的现实是利率持续下行，"薄衣"根本不够保暖。<br><br>
+        这就是新规为什么把有效久期缺口设为四大硬指标之首——不管你是正缺口还是负缺口，<strong style="color:#1e7e8c;">不能太大</strong>。±5年的红线，是"不管天气怎么变，你穿的衣服不能太厚也不能太薄"的底线。
+      </p>
+
+      <!-- 六、监管链接 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">六、监管链接</p>
+
+      <p style="font-size:15px;line-height:1.85;color:#4a6270;margin:0 0 20px 0;">
+        2026年新规在久期管理上的核心变化，是从<strong style="color:#1e7e8c;">"修正久期缺口评分"</strong>升级为<strong style="color:#1e7e8c;">"有效久期缺口硬指标"</strong>。这个升级有三层含义：<br><br>
+        <strong style="color:#1e7e8c;">第一层：从评分到红线。</strong>旧规把修正久期缺口作为量化评估的评分项——"评分越高越好，但没有硬性达标线"。新规将有效久期缺口设为监管指标，明确阈值<strong style="color:#1e7e8c;">[-5年,+5年]</strong>——超过红线就要被约谈、整改，甚至罚款。<br><br>
+        <strong style="color:#1e7e8c;">第二层：从修正到有效。</strong>修正久期缺口假设利率曲线平行移动，不考虑含权因素。有效久期缺口纳入了分红险和万能险结算利率的可调节性、退保期权等含权因素，更真实地反映寿险负债的利率敏感度。这对分红万能产品占比高的公司影响更大——你的负债久期可能比修正久期"看起来"更长。<br><br>
+        <strong style="color:#1e7e8c;">第三层：从传统到现代。</strong>新规将<strong style="color:#1e7e8c;">金融衍生工具</strong>的风险对冲作用纳入久期计算。如果公司通过利率互换、国债期货等工具对冲了部分利率风险，有效久期缺口可以相应缩小。这鼓励保险公司用现代工具管理久期，而不是仅仅依赖"买长债"这一条路。<br><br>
+        同时，修正久期缺口和基点价值变动率被设为<strong style="color:#1e7e8c;">监测指标</strong>——没有硬性阈值，但作为预警雷达，监管会持续关注。这形成了"硬门槛+预警雷达"的双层体系。
+      </p>
+
+      <table style="width:100%;background:#f6fbf9;border-left:4px solid #2b9c76;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#2b9c76;margin:0 0 8px 0;">新规久期管理核心要点</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              <strong style="color:#2b9c76;">监管指标：</strong>有效久期缺口 [-5年,+5年]——超过红线即触发监管措施。<br>
+              <strong style="color:#2b9c76;">监测指标：</strong>修正久期缺口、基点价值变动率——预警雷达，无硬性阈值但需持续关注。<br>
+              <strong style="color:#2b9c76;">技术升级：</strong>纳入衍生工具对冲、考虑含权因素、评价周期3-5年——从"简单尺子"升级为"精密仪器"。<br>
+              <strong style="color:#2b9c76;">特殊条款：</strong>对于缺口低于-5年的人身险公司，要求"现金流流入有效久期不低于5年"——即使总缺口超标，资产端必须有足够长久的收入来源。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 七、全局观·周期观提示 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">七、全局观 · 周期观提示</p>
+
+      <table style="width:100%;background:#fefce8;border-left:4px solid #d4a017;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#92400e;margin:0 0 8px 0;">💡 全局观：久期缺口与利率敏感度、现金流的联动</p>
+            <p style="font-size:14px;color:#78350f;line-height:1.8;margin:0;">
+              久期缺口不是孤立数字——它连接着<strong style="color:#92400e;">利率敏感度</strong>、<strong style="color:#92400e;">现金流结构</strong>和<strong style="color:#92400e;">再投资风险</strong>三重要素。<br><br>
+              <strong style="color:#92400e;">第一层联动：久期缺口 ↔ 利率敏感度。</strong>久期缺口衡量资产和负债对利率变化的敏感度差异。正缺口意味着资产比负债更敏感（利率上行时资产跌得更多），负缺口意味着负债比资产更敏感（利率下行时负债涨得更多）。基点价值变动率（DV01）可以进一步按时间段拆解，看到利率风险最集中的"时间段"。<br><br>
+              <strong style="color:#92400e;">第二层联动：久期缺口 ↔ 现金流匹配。</strong>久期缺口只告诉你"平均时间差多大"，但没告诉你"具体哪一年现金流错配最严重"。这就是现金流测试的补充价值——它可以告诉你，如果利率下行2%，第3年、第5年、第10年的现金流缺口分别是多少。<br><br>
+              <strong style="color:#92400e;">第三层联动：久期缺口 ↔ 成本收益匹配。</strong>负缺口的公司（资产久期偏短），在利率下行时不仅净资产缩水，还会面临<strong style="color:#92400e;">"再投资收益下降→成本收益覆盖率降低"</strong>的连锁反应。久期缺口是三匹配的"第一关"——时间没对齐，成本收益和现金流很难对齐。<br><br>
+              <strong style="color:#92400e;">全局联动逻辑：</strong>缩短负债久期（多卖短期保障型产品）→ 缺口缩小 → 利率敏感度下降 → 成本收益覆盖率改善 → 现金流压力减轻。反之亦然。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <table style="width:100%;background:#fefce8;border-left:4px solid #d4a017;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:24px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#92400e;margin:0 0 8px 0;">⏳ 周期观：久期管理的3-5年长周期</p>
+            <p style="font-size:14px;color:#78350f;line-height:1.8;margin:0;">
+              久期缺口是一个<strong style="color:#92400e;">"慢变量"</strong>——它不会在1年内突然爆表，但在3-5年的维度上可能持续恶化。<br><br>
+              <strong style="color:#92400e;">为什么是3-5年？</strong>因为保险公司的产品周期和资产配置周期决定了：产品定价（负债成本）通常3-5年调整一次（如预定利率从3.5%降至2.5%再到1.75%），资产配置（资产久期）也需要3-5年才能通过到期再投资完成结构性调整。1年的数据有偶然性，5年平均更能反映真实趋势。<br><br>
+              寿险的负债久期是<strong style="color:#92400e;">几十年</strong>的长期承诺。30岁买的年金险，可能到60岁才开始领取。中间30年，利率会经历多个周期。如果只看1年的久期缺口，你可能觉得"还在红线内"；但拉到5年维度看，缺口可能在持续扩大——因为新卖的产品保证利率又在"焊死"负债端砝码，而资产端的长债供给跟不上。<br><br>
+              新规将覆盖率评价周期拉长至<strong style="color:#92400e;">3-5年</strong>，正是引导保险公司建立<strong style="color:#92400e;">"3-5年一规划，每年一监测，每月一微调"</strong>的长周期管理节奏。不要因为某一年缺口缩小就盲目乐观，也不要因为某一年缺口扩大就过度悲观。看趋势、看周期、看长期，才是久期管理的正确打开方式。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 八、行动清单 -->
+      <p style="font-size:20px;font-weight:800;color:#1a2e35;margin:48px 0 8px 0;padding-left:16px;border-left:4px solid #1e7e8c;">八、行动清单</p>
+
+      <table style="width:100%;background:#ffffff;border:1px solid #e0eaee;border-radius:12px;margin-bottom:16px;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:17px;font-weight:800;color:#1e7e8c;margin:0 0 16px 0;">给管理层和从业者的建议</p>
+            <table style="width:100%;" cellpadding="0" cellspacing="0">
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">管理层：</span>建立久期缺口监测机制——每月看修正久期缺口、每季度看有效久期缺口、每年做随机久期模拟。不要等到监管约谈才发现超标。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">投资端：</span>在资产配置中优先考虑久期匹配——增配超长期国债、地方债，而非只看收益率。长钱长配、短钱短配，是久期管理的第一原则。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">精算师：</span>测算每款新产品的负债久期——产品开发时，应该回答"这款产品的负债久期多长？会不会让公司久期缺口进一步扩大？"新规要求产品须经ALM部门出具专业意见。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;border-bottom:1px solid #e8f0f3;"><span style="font-weight:700;color:#1e7e8c;">ALM部门：</span>从静态久期升级到动态久期——至少构建多期滚动模型，考虑未来新业务和资产到期再投资。有能力的公司应向随机久期演进，捕捉极端情景。</td>
+              </tr>
+              <tr>
+                <td style="width:20px;vertical-align:top;padding:10px 12px 10px 0;"><div style="width:20px;height:20px;border:2px solid #1e7e8c;border-radius:6px;"></div></td>
+                <td style="vertical-align:top;padding:10px 0;font-size:14px;color:#4a6270;line-height:1.7;"><span style="font-weight:700;color:#1e7e8c;">投资者：</span>看保险公司年报时，关注"有效久期缺口"——这是衡量公司利率风险管理能力的核心指标。缺口超过5年的公司，在利率下行环境中净资产缩水风险更大。</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Next Preview -->
+      <table style="width:100%;background:#f0f7f9;border-left:4px solid #2ba8bd;border-radius:12px;margin:32px 0 0 0;" cellpadding="0" cellspacing="0">
+        <tr>
+          <td style="padding:28px 28px;">
+            <p style="font-size:16px;font-weight:800;color:#1e7e8c;margin:0 0 8px 0;">下一篇预告 → 用中·利率：成本收益匹配与利差管理</p>
+            <p style="font-size:14px;color:#4a6270;line-height:1.8;margin:0;">
+              时间对齐了，但"分子"和"分母"可能对不上——资产端赚2%，负债端承诺3%，每张保单亏1%。<br><br>
+              下一篇将拆解<strong style="color:#1e7e8c;">成本收益匹配</strong>——ALM三匹配的第二个维度。综合投资收益覆盖率≥100%（5年）、净投资收益覆盖率≥100%（3年），是新规针对"利率对不上"设的硬杠杠。接下来还会深入拆解<strong style="color:#1e7e8c;">利差损</strong>的数学本质——分子（投资收益）和分母（负债成本）的动态博弈，以及利差损的"潜伏期与爆发期"规律。
+            </p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+</div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
