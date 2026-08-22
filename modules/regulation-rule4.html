@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>监管规则第4号知识库 · ALM知识库</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand"><span class="logo">⚖</span>ALM知识库<em>· 执两用中</em></div>
+    <div class="nav-links">
+      <a href="../about.html">关于西红精算</a>
+      <a href="../index.html">首页</a>
+      <a href="01-foundations.html">入门认知</a>
+      <a href="02-framework.html">理论框架</a>
+      <a href="03-regulation.html" class="active">监管体系</a>
+      <a href="04-calculations.html">计算案例</a>
+      <a href="05-practice.html">实战应用</a>
+      <a href="06-resources.html">术语资源</a>
+    </div>
+    <button class="nav-toggle">☰ 菜单</button>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="ph-tag">REGULATION · 监管规则第4号（旧规）</div>
+  <h1>人身保险公司资产负债管理<span>量化评估规则</span></h1>
+  <p>评分制量化评估框架 · 权重分配 · 计算详解 · 填报指引 —— 正式版施行后废止，保留作历史参考</p>
+</div>
+
+<div class="container">
+  <div class="warn" style="margin-bottom:20px;">
+    <strong>⚠ 版本说明：</strong>本页为<strong>旧规</strong>（监管规则第4号，评分制）。正式版《保险公司资产负债管理办法》已于2026年8月20日公布、2027年1月1日施行，采用<strong>阈值制+财险/人身险指标文件</strong>，本页规则随之废止，仅作历史对照与计算逻辑参考。正式版指标见 <a href="regulation-final.html" style="color:#1e7e8c;font-weight:700;">《正式版知识库》→</a>
+  </div>
+  <div class="toc">
+    <h4>📑 本页目录</h4>
+    <a href="#s1">4.1 规则总览</a>
+    <a href="#s2">4.2 权重分配与评分体系</a>
+    <a href="#s3">4.3 期限结构匹配 · 计算详解</a>
+    <a href="#s4">4.4 成本收益匹配 · 计算详解</a>
+    <a href="#s5">4.5 现金流匹配 · 计算详解</a>
+    <a href="#s6">4.6 量化评估表填报指引</a>
+    <a href="#s7">4.7 与2026新规的衔接</a>
+  </div>
+
+  <!-- 4.1 规则总览 -->
+  <div class="block" id="s1">
+    <h3>4.1 规则总览</h3>
+    <p class="lead"><strong>《保险资产负债管理监管规则第4号：人身保险公司资产负债管理量化评估规则》</strong>是旧规（2018年发布、2019年试运行）中用于量化评估人身保险公司资产负债匹配状况的专项规则。</p>
+    <div class="grid g3">
+      <div class="col-info"><h4>四大评估部分</h4><ul><li>基本信息（不计分）</li><li>期限结构匹配（30%）</li><li>成本收益匹配（40%）</li><li>现金流匹配（30%）</li></ul></div>
+      <div class="col-info"><h4>评估频率</h4><ul><li>季度评估、季报</li><li>部分表项半年度/年度</li><li>报送监管机构</li></ul></div>
+      <div class="col-warn"><h4>一票否决</h4><ul><li>核心偿付能力充足率&lt;50%</li><li>或综合偿付能力充足率&lt;100%</li><li>→ 整体量化评估得分为0分</li></ul></div>
+    </div>
+    <div class="tip"><strong>定位说明：</strong>本规则为2019-2025年间施行的评分制评估框架，正式版《保险公司资产负债管理办法》（2027.1.1施行）已改用"监管指标+监测指标"阈值制（财险3+4、人身险4+8）。但本规则的<strong>计算方法、口径和评分逻辑</strong>仍是理解正式版指标计算的重要基础。</div>
+  </div>
+
+  <!-- 4.2 权重与评分 -->
+  <div class="block" id="s2">
+    <h3>4.2 权重分配与评分体系</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>评估项目</th><th>细项</th><th>权重/分值</th><th>是否适用</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="4">期限结构匹配<br>（30%）</td><td>规模调整后的修正久期缺口</td><td>10%</td><td>适用</td></tr>
+          <tr><td>资产调整后的期限缺口</td><td>10%</td><td>非寿险&gt;90%不适用</td></tr>
+          <tr><td>基点价值变动率</td><td>5%</td><td>非寿险&gt;90%不适用</td></tr>
+          <tr><td>利率风险对冲率</td><td>5%</td><td>非寿险&gt;90%不适用</td></tr>
+          <tr><td rowspan="2">成本收益匹配<br>（40%）</td><td>成本收益匹配状况</td><td>19%</td><td>适用</td></tr>
+          <tr><td>成本收益匹配压力测试</td><td>21%</td><td>适用</td></tr>
+          <tr><td rowspan="3">现金流匹配<br>（30%）</td><td>现金流测试（基本情景）</td><td>10%</td><td>适用</td></tr>
+          <tr><td>现金流压力测试</td><td>15%</td><td>适用</td></tr>
+          <tr><td>流动性指标（流动性比例）</td><td>5%</td><td>适用</td></tr>
+          <tr><td>偿付能力充足率</td><td>——</td><td>一票否决</td><td>达标要求</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><strong>评分逻辑：</strong>百分制。各细项按达成程度分档得分（如久期缺口±2年得10分，>2年分档递减）。基本情景+压力情景双轨评估。</div>
+  </div>
+
+  <!-- 4.3 期限结构匹配 -->
+  <div class="block" id="s3">
+    <h3>4.3 期限结构匹配 · 计算详解</h3>
+    <p class="lead">评估普通账户、传统保险账户、分红保险账户和万能保险账户的久期缺口与期限缺口，以及利率风险对冲率和基点价值变动率。</p>
+
+    <h4>① 规模调整后的修正久期缺口（10分）</h4>
+    <div class="formula">
+      <span class="fn">规模调整后的修正久期缺口</span>
+      缺口 = 规模调整后的现金流流入修正久期 - 负债现金流流出修正久期
+      <span class="fvar">其中：规模调整后的现金流流入修正久期 =（资产现金流修正久期×资产折现值 + 负债现金流入修正久期×流入折现值）÷ 负债现金流流出折现值</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>条件</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>缺口在[-2, 2]之间</td><td class="pos">10分</td></tr>
+          <tr><td>缺口&lt;-2且流入久期≥5年 / 缺口&gt;2且流出久期≥5年</td><td>8-10分</td></tr>
+          <tr><td>缺口&lt;-2且流入久期 4-5年 / 缺口&gt;2且流出久期 4-5年</td><td>8分</td></tr>
+          <tr><td>缺口&lt;-2且流入久期 3-4年 / 缺口&gt;2且流出久期 3-4年</td><td>5分</td></tr>
+          <tr><td>缺口&lt;-2且流入久期 2-3年 / 缺口&gt;2且流出久期 2-3年</td><td>2分</td></tr>
+          <tr><td>缺口&lt;-2且流入久期&lt;2年 / 缺口&gt;2且流出久期&lt;3年</td><td class="neg">0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>计算要点：</strong>①资产端仅含可计算现金流的固定收益类资产（需规模调整）；②负债端为全口径保险业务；③分红/万能账户需考虑损失吸收效应。</div>
+
+    <h4>② 资产调整后的期限缺口（10分）</h4>
+    <div class="formula">
+      <span class="fn">资产调整后的期限缺口</span>
+      期限缺口 = 资产端期限缺口 - 负债端期限缺口（长期股权投资、投资性房地产另计）
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>条件</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>期限缺口在[-10, 2]之间</td><td class="pos">10分</td></tr>
+          <tr><td>缺口&lt;-10且流入久期≥5年 / 缺口&gt;2且流出久期≥5年</td><td>5分</td></tr>
+          <tr><td>其他情形</td><td class="neg">0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>③ 基点价值变动率（5分）</h4>
+    <div class="formula">
+      <span class="fn">基点价值变动率</span>
+      RatioDVx = Max(SumDVx) ÷ Capital
+      <span class="fvar">SumDVx为六种利率情景（平移上/下、倾斜上/下、扭转上/下）下基点价值变动最大不利合计，含损失吸收效应调整（最大为0）；Capital为公司实际资本</span>
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>区间</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>[0, 30%]</td><td class="pos">5分</td></tr>
+          <tr><td>(30%, 50%]</td><td>4分</td></tr>
+          <tr><td>(50%, 70%]</td><td>3分</td></tr>
+          <tr><td>(70%, 100%]</td><td>2分</td></tr>
+          <tr><td>&gt;100%</td><td class="neg">0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="formula">
+      <span class="fn">关键期限年N的基点价值变动</span>
+      DVx<sub>N</sub> = DV10<sub>N</sub> × (X<sub>N</sub> ÷ 10)
+      <span class="fvar">DV10<sub>N</sub>为关键期限年N的基点价值；X<sub>N</sub>为对应利率变动幅度（bp）</span>
+    </div>
+
+    <h4>④ 利率风险对冲率（5分）</h4>
+    <div class="formula">
+      <span class="fn">利率风险对冲率</span>
+      对冲率 = 利率风险资产敏感度 ÷ 利率风险负债敏感度
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>对冲率 ≥40% 且负债敏感度≥8%</th><th>5分</th><th>对冲率 ≥20% 且负债敏感度≥16%</th><th>5分</th></tr></thead>
+        <tbody>
+          <tr><td>对冲率 ≥40% 且负债敏感度 5-8%</td><td>3分</td><td>对冲率 ≥8% 且负债敏感度≥16%</td><td>4分</td></tr>
+          <tr><td>对冲率 &lt;8% 且负债敏感度 5-12%</td><td>2分</td><td>对冲率 &lt;8% 且负债敏感度&lt;5%</td><td class="neg">0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><strong>注意：</strong>正式版（总局令2026年第4号，2027.1.1施行）已把<strong>利率风险对冲率重新引入并升级为人身险监管指标</strong>（最低标准50%-150%），有效久期缺口降为监测指标、基点价值变动率保持监测指标。本页评分表为旧规口径，仅作历史参考。</div>
+  </div>
+
+  <!-- 4.4 成本收益匹配 -->
+  <div class="block" id="s4">
+    <h3>4.4 成本收益匹配 · 计算详解</h3>
+    <p class="lead">评估公司普通账户、传统保险账户、分红保险账户、万能保险账户以及中短存续期业务的成本收益状况，基本情景+压力情景双轨。</p>
+
+    <h4>① 年化综合投资收益率与寿险业务负债资金成本率差额（5分）</h4>
+    <div class="formula">
+      <span class="fn">差额</span>
+      差额 = 年化综合投资收益率 - 寿险业务负债资金成本率
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>条件</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>普通账户差额≥0，且传统/分红/万能账户均≥0</td><td class="pos">5分</td></tr>
+          <tr><td>普通账户差额≥0，但存在账户&lt;0</td><td>3分</td></tr>
+          <tr><td>普通账户差额&lt;0</td><td class="neg">0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>② 中短存续期产品成本收益（4分）</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>条件</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>所有中短存续期产品差额≥0 或 不适用</td><td class="pos">4分</td></tr>
+          <tr><td>存在任一产品差额&lt;0</td><td>每个&lt;0产品扣1分，扣完为止</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>③ 压力情景差额（7+7分）</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>压力情景</th><th>口径</th><th>得分条件</th></tr></thead>
+        <tbody>
+          <tr><td>压力情景一</td><td>整体差额（寿险+非寿险）</td><td>差额≥0得7分；-2%~0得5分；-5%~-2%得3分；-10%~-5%得1分；其他0分</td></tr>
+          <tr><td>压力情景二/三</td><td>未来三年各账户利差</td><td>全部账户≥0得7分；普通账户每年≥0但部分账户&lt;0得5分；仅两年≥0得3分；仅一年≥0得1分；全部&lt;0得0分</td></tr>
+          <tr><td>压力情景四</td><td>非寿险业务差额</td><td>非寿险业务占比加权（最高14分）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>压力情景设计意图：</strong>压力情景一反映宏观恶化，二/三反映长期低利率与利率跳升，四反映非寿险业务承压——覆盖成本收益匹配的多维风险。</div>
+  </div>
+
+  <!-- 4.5 现金流匹配 -->
+  <div class="block" id="s5">
+    <h3>4.5 现金流匹配 · 计算详解</h3>
+    <p class="lead">评估基本情景和压力情景下，普通账户、传统/分红/万能/独立账户的中短期现金流状况及流动性比例。</p>
+
+    <h4>① 基本情景下未来累计现金及流动性管理工具（10分）</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>条件</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>所有账户累计现金及流动性工具未来均≥0</td><td class="pos">10分</td></tr>
+          <tr><td>普通账户均≥0，但至少一个账户&lt;0</td><td>8分</td></tr>
+          <tr><td>普通账户至少一期&lt;0，但高流动性资产变现后≥0</td><td>5分</td></tr>
+          <tr><td>高流动性变现后仍&lt;0，但中低流动性变现后≥0</td><td class="neg">0分</td></tr>
+          <tr><td>中低流动性变现后仍&lt;0</td><td class="neg">整体评估直接0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>② 压力情景下未来累计现金及流动性管理工具（15分）</h4>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>条件</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>所有账户累计现金及流动性工具未来均≥0</td><td class="pos">15分</td></tr>
+          <tr><td>普通账户均≥0，但至少一个账户&lt;0</td><td>12分</td></tr>
+          <tr><td>普通账户至少一期&lt;0，但高流动性变现后≥0</td><td>10分</td></tr>
+          <tr><td>高流动性变现后仍&lt;0，但中低流动性变现后≥0</td><td>5分</td></tr>
+          <tr><td>中低流动性变现后仍&lt;0</td><td class="neg">0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>③ 流动性比例（5分）</h4>
+    <div class="formula">
+      <span class="fn">流动性比例</span>
+      流动性比例 =（投资流动性资产 + 剩余期限1年以上政府/准政府债券账面余额）÷ 上季末总资产
+    </div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>条件</th><th>得分</th></tr></thead>
+        <tbody>
+          <tr><td>流动性比例 ≥5%</td><td class="pos">5分</td></tr>
+          <tr><td>流动性比例 &lt;5%</td><td class="neg">0分</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><strong>注意：</strong>流动性比例在新规中被"压力情景下流动性覆盖率（LCR）"取代为硬门槛，且新增"流动性匹配率"监测指标。</div>
+  </div>
+
+  <!-- 4.6 填报指引 -->
+  <div class="block" id="s6">
+    <h3>4.6 量化评估表填报指引</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>表号</th><th>内容</th><th>关键字段</th><th>频率</th></tr></thead>
+        <tbody>
+          <tr><td>表1-1</td><td>资产配置状况</td><td>资产规模/偿付能力、资金运用规模、比例监管、期限分布、10日VaR、外汇敞口、融资杠杆</td><td>季度</td></tr>
+          <tr><td>表1-2</td><td>资产信用状况</td><td>信用评级、存款及同业存单、外部评级期限分布、五级分类、集中度、久期利差乘数</td><td>季度/半年度</td></tr>
+          <tr><td>表1-3</td><td>负债产品信息</td><td>准备金与保户储金、非寿险占比、新单规模、续保率、三年新业务规划</td><td>季度/年度</td></tr>
+          <tr><td>表2-1/2-2</td><td>期限结构匹配测试</td><td>修正久期/关键久期、规模调整后缺口、资产调整后期限缺口</td><td>季度</td></tr>
+          <tr><td>表3-1</td><td>成本收益匹配状况</td><td>各账户收益率、资金成本率、差额</td><td>季度</td></tr>
+          <tr><td>表3-2</td><td>成本收益压力测试</td><td>收益预测、资产配置比例、4个压力情景</td><td>季度/年度</td></tr>
+          <tr><td>表4-1~4-5</td><td>现金流测试</td><td>普通/传统/分红/万能/独立账户现金流</td><td>季度</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>填报要点：</strong>①单位人民币元，精度小数点后4位（百分位2位）；②含公式单元格不可修改；③独立账户规模≤总资产1%时，现金流匹配按普通账户100%评价；④填报需与年度报告一同经第三方审核。</div>
+  </div>
+
+  <!-- 4.7 与正式版新规衔接 -->
+  <div class="block" id="s7">
+    <h3>4.7 与正式版新规的衔接</h3>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>第4号指标</th><th>正式版新规去向（2027.1.1施行）</th><th>变化</th></tr></thead>
+        <tbody>
+          <tr><td>规模调整后的修正久期缺口（10分）</td><td>修正久期缺口 → 并入有效久期缺口口径</td><td>降为监测</td></tr>
+          <tr><td>有效久期缺口（隐含）</td><td>有效久期缺口 → 降为监测指标</td><td class="neg">降级（原±5年硬门槛作参考）</td></tr>
+          <tr><td>资产调整后的期限缺口（10分）</td><td>删除</td><td>不再评估</td></tr>
+          <tr><td>利率风险对冲率（5分）</td><td><strong>重新引入并升级为人身险监管指标（50%-150%）</strong></td><td class="pos">升级为监管指标</td></tr>
+          <tr><td>基点价值变动率（5分）</td><td>监测指标</td><td>保留为监测</td></tr>
+          <tr><td>年化收益率差额（5分）</td><td>综合/净投资收益覆盖率</td><td class="pos">升级为监管指标</td></tr>
+          <tr><td>压力情景差额（7+7分）</td><td>压力情景下利差（宏观/利率上行/利率下行）</td><td>改为监测</td></tr>
+          <tr><td>现金流测试（10+15分）</td><td>流动性覆盖率</td><td class="pos">升级为监管指标</td></tr>
+          <tr><td>流动性比例（5分）</td><td>流动性匹配率（新增监测）</td><td>替代为监测</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ok"><strong>理解要点：</strong>正式版不是推倒重来，而是把评分体系中"最关键的行为指标"提炼为监管指标（利率风险对冲率考核"是否对冲"），把"过程性指标"降为监测项——评估逻辑一脉相承，计算方法继续沿用。</div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:30px;">
+    <a href="03-regulation.html" style="display:inline-block;padding:11px 30px;background:#eef3f6;color:#1e7e8c;border:1px solid #1e7e8c;border-radius:9px;font-size:14px;font-weight:600;">← 返回监管体系</a>
+    <div style="display:flex;gap:10px;">
+      <a href="regulation-rule5.html" style="display:inline-block;padding:11px 30px;background:#eef3f6;color:#1e7e8c;border:1px solid #1e7e8c;border-radius:9px;font-size:14px;font-weight:600;">规则第5号 →</a>
+      <a href="regulation-draft.html" style="display:inline-block;padding:11px 30px;background:#1e7e8c;color:#fff;border-radius:9px;font-size:14px;font-weight:600;">征求意见稿 →</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="ft">⚖️ 执两用中 · 行稳致远</div>
+  <p>ALM知识库 · 精算师手记系列 · 监管规则第4号专项 · 内容仅为专业交流与教学用途</p>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>
